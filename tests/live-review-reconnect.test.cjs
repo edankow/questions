@@ -8,6 +8,7 @@ const { webcrypto } = require('node:crypto');
 const source = fs.readFileSync(path.join(__dirname, '../live-review.js'), 'utf8');
 const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
 const phaseSource = html.slice(html.indexOf('        function showPhase('), html.indexOf('window.onload = init;'));
+const progressSource = html.slice(html.indexOf('function updateProgressStats()'), html.indexOf('function isQuestionAvailable('));
 const room = Date.now().toString(36) + '-12345678-1234-4123-8123-123456789012';
 
 function browser(storage = new Map(), href = 'https://example.test/questions/?chapters=1') {
@@ -62,7 +63,8 @@ function browser(storage = new Map(), href = 'https://example.test/questions/?ch
         questions: [{ id: '1', chapter: 1, text: 'Hello [name]' }, { id: '2', chapter: 1, text: 'Visit [place]' }],
         profiles: { Guest: { '1': { status: 'review' } } }, currentProfile: 'Guest', currentFilter: ['1'], sessionMemory: {},
         activeQuestion: null, currentScenarioValues: [], isQuestionAvailable: () => true,
-        updateProfileDropdown() {}, initChapterFilters() {}, loadNextQuestion() {}, saveToStorage() {},
+        updateProfileDropdown() {}, initChapterFilters() { context.updateProgressStats(); },
+        renderProgressStats() {}, loadNextQuestion() {}, saveToStorage() {},
         pickReviewQuestion: (pool, order, single, preferred) => preferred || pool[0],
         setupCreativity(text) {
             if (!vm.runInContext("showPhase('setupPhase')", context)) return;
@@ -73,7 +75,8 @@ function browser(storage = new Map(), href = 'https://example.test/questions/?ch
             vm.runInContext("showPhase('reviewPhase')", context);
         }
     });
-    vm.runInContext(source + '\nfunction getLiveSession() { return liveSession; }\n' + phaseSource, context);
+    vm.runInContext(source + '\nfunction getLiveSession() { return liveSession; }\n' + phaseSource + progressSource, context);
+    context.window.getLiveChapterSummary = context.getLiveChapterSummary;
     const run = code => vm.runInContext(code, context);
     return { run, node, sockets, storage, location, timers, get inputs() { return inputs; },
         get session() { return run('liveSession'); } };
@@ -126,6 +129,40 @@ test('live details start collapsed and close the chapter picker when collapsed a
     toggle.click();
     assert.equal(toggle.getAttribute('aria-expanded'), 'false');
     assert.equal(picker.open, false);
+});
+
+test('live chapter summaries follow the host and count only the shared queue', () => {
+    const hostPage = browser();
+    const guest = browser(new Map(), `https://example.test/questions/?chapters=2#live=${room}`);
+    for (const page of [hostPage, guest]) {
+        page.run("questions.push({ id: '3', chapter: 2 }, { id: '4', chapter: 1 })");
+    }
+    guest.run("currentFilter = ['2']; openLiveInvite(); joinLiveInvite()");
+    guest.sockets[0].open();
+    guest.sockets[0].receive({ type: 'connected' });
+    assert.equal(guest.node('liveDetailsSummary').textContent, 'Shared chapters');
+
+    hostPage.run(`startLiveSession(true, '${room}', 'host')`);
+    const hostSocket = hostPage.sockets[0];
+    hostSocket.open();
+    hostSocket.receive({ type: 'connected' });
+    hostSocket.receive({ type: 'queue', ids: ['1', '2', '3'], serverSeq: 1 });
+    const deliverSummary = serverSeq => {
+        const message = hostSocket.sent.findLast(item => item.type === 'chapter-summary');
+        guest.sockets[0].receive({ ...message, serverSeq });
+        assert.equal(guest.node('liveDetailsSummary').textContent, hostPage.node('liveDetailsSummary').textContent);
+    };
+    deliverSummary(1);
+    assert.equal(guest.node('liveDetailsSummary').textContent, 'Chapter 1 · 1 question');
+    assert.equal(guest.node('chapterAvailableCount').textContent, '(1 question)');
+
+    hostPage.run("shareLiveScenario(['Alice']); currentFilter = ['2']; initChapterFilters(); updateLiveChapters()");
+    deliverSummary(2);
+    assert.equal(guest.node('liveDetailsSummary').textContent, 'Chapter 2 · 1 question');
+    const reload = browser(guest.storage, guest.location.href);
+    reload.run('openLiveInvite()');
+    assert.equal(reload.node('liveDetailsSummary').textContent, 'Chapter 2 · 1 question');
+    assert.equal(guest.run('currentFilter[0]'), '2');
 });
 
 test('host reload retains its role, question, rating, chapters, and queued sends', () => {

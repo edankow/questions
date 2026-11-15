@@ -220,7 +220,7 @@ function initializeLivePair(session) {
     waitForLiveQuestion(session.host
         ? 'Connected. Finding questions due for both of you…'
         : 'Connected. Waiting for the first shared question.');
-    sendLiveProfile(session);
+    sendLive({ type: 'profile', name: currentProfile.trim().slice(0, 120) || 'Guest', scenarioEdits: true, inputTurns: true });
     if (!session.host) sendLive({ type: 'queue', ids: [...session.queue] });
 }
 
@@ -280,7 +280,7 @@ function connectLiveSession(session) {
             if (message.paired && session.host && session.shown && session.rated && session.partnerRated && !session.editing) {
                 nextLiveQuestion();
             } else if (message.paired && message.partnerOnline) {
-                if (session.host && session.partnerQueue) sendLiveProfile(session);
+                if (session.host && session.partnerQueue) sendLiveChapterSummary();
                 resendLiveRevision(session);
             }
         } else if (message?.type === 'partner-disconnected') {
@@ -288,7 +288,7 @@ function connectLiveSession(session) {
         } else if (message?.type === 'partner-reconnected') {
             initializeLivePair(session);
             renderLiveStatus(session.status || `${session.partnerName || 'Your partner'} reconnected.`);
-            if (session.host && session.partnerQueue) sendLiveProfile(session);
+            if (session.host && session.partnerQueue) sendLiveChapterSummary();
             resendLiveRevision(session);
         } else if (session.ready) {
             receiveLiveMessage(session, message);
@@ -442,12 +442,8 @@ function getLiveChapterSummary() {
     return { filter: currentFilter, count: count ?? null };
 }
 
-function sendLiveProfile(session) {
-    const message = {
-        type: 'profile', name: currentProfile.trim().slice(0, 120) || 'Guest', scenarioEdits: true, inputTurns: true
-    };
-    if (session.host && session.partnerQueue) message.chapterSummary = getLiveChapterSummary();
-    sendLive(message);
+function sendLiveChapterSummary() {
+    sendLive({ type: 'chapter-summary', ...getLiveChapterSummary() });
 }
 
 function receiveLiveMessage(session, message) {
@@ -459,15 +455,14 @@ function receiveLiveMessage(session, message) {
         session.scenarioEdits = message.scenarioEdits === true;
         session.inputTurns = message.inputTurns === true;
         updateLiveEditButton(session);
-        const summary = message.chapterSummary;
-        if (!session.host && Number.isSafeInteger(summary?.count) && summary.count >= 0 &&
-            summary.count <= questions.length && (summary.filter === 'all' ||
-                (Array.isArray(summary.filter) && summary.filter.length > 0 &&
-                    summary.filter.length <= questions.length &&
-                    summary.filter.every(chapter => typeof chapter === 'string' && /^\d+$/.test(chapter))))) {
-            session.chapterSummary = summary;
-            initChapterFilters();
-        }
+    } else if (message?.type === 'chapter-summary' && !session.host) {
+        const { filter, count } = message;
+        if (!Number.isSafeInteger(count) || count < 0 || count > questions.length ||
+            (filter !== 'all' && (!Array.isArray(filter) || !filter.length ||
+                filter.length > questions.length ||
+                !filter.every(chapter => typeof chapter === 'string' && /^\d+$/.test(chapter))))) return;
+        session.chapterSummary = { filter, count };
+        initChapterFilters();
     } else if (message?.type === 'queue' && session.host && !session.partnerQueue) {
         if (!Array.isArray(message.ids) || message.ids.length > questions.length ||
             !message.ids.every(id => typeof id === 'string')) return;
@@ -539,7 +534,7 @@ function nextLiveQuestion() {
     session.shown = false;
     if (!shared.length) {
         initChapterFilters();
-        sendLiveProfile(session);
+        sendLiveChapterSummary();
         if (allShared.length) {
             waitForLiveQuestion('No shared questions are due in these chapters. Choose another chapter to continue.');
             return;
@@ -557,7 +552,7 @@ function nextLiveQuestion() {
     session.rated = false;
     session.partnerRated = false;
     initChapterFilters();
-    sendLiveProfile(session);
+    sendLiveChapterSummary();
     if (session.inputTurns && session.guestTurn && scenarioInputCount(activeQuestion)) {
         session.waitingForDraft = true;
         waitForLiveQuestion(`${session.partnerName || 'Your partner'} is filling in the inputs.`);
@@ -589,7 +584,7 @@ function updateLiveChapters() {
     session.questionOrder.count = 0;
     session.questionOrder.lastIndex = -1;
     if (session.shown || session.waitingForDraft || session.finished) {
-        sendLiveProfile(session);
+        sendLiveChapterSummary();
         return;
     }
     if (session.pendingQuestion) {
@@ -597,7 +592,7 @@ function updateLiveChapters() {
         if (currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter)))) {
             session.questionOrder.count = 1;
             session.questionOrder.lastIndex = questions.indexOf(question);
-            sendLiveProfile(session);
+            sendLiveChapterSummary();
             return;
         }
         session.queue.add(question.id);
