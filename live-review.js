@@ -193,7 +193,7 @@ function restoreLiveView(session, saved) {
     liveElement('liveBanner').hidden = false;
     if (activeQuestion && session.shown) renderQuestionScenario(activeQuestion, saved.values);
     if (activeQuestion && saved.phase === 'setupPhase') {
-        setupCreativity(activeQuestion.text);
+        setupCreativity((session.editing ? activeQuestion : session.draftQuestion ?? activeQuestion).text);
         document.querySelectorAll('#inputContainer input').forEach((input, index) => {
             input.value = saved.inputs[index] || '';
         });
@@ -220,7 +220,7 @@ function initializeLivePair(session) {
     waitForLiveQuestion(session.host
         ? 'Connected. Finding questions due for both of you…'
         : 'Connected. Waiting for the first shared question.');
-    sendLive({ type: 'profile', name: currentProfile.trim().slice(0, 120) || 'Guest', scenarioEdits: true, inputTurns: true });
+    sendLive({ type: 'profile', name: currentProfile.trim().slice(0, 120) || 'Guest', scenarioEdits: true, inputTurns: true, earlyDrafts: true });
     if (!session.host) sendLive({ type: 'queue', ids: [...session.queue] });
 }
 
@@ -454,6 +454,7 @@ function receiveLiveMessage(session, message) {
         liveElement('livePartner').hidden = false;
         session.scenarioEdits = message.scenarioEdits === true;
         session.inputTurns = message.inputTurns === true;
+        session.earlyDrafts = message.earlyDrafts === true;
         updateLiveEditButton(session);
     } else if (message?.type === 'chapter-summary' && !session.host) {
         const { filter, count } = message;
@@ -469,18 +470,21 @@ function receiveLiveMessage(session, message) {
         session.partnerQueue = new Set(message.ids);
         nextLiveQuestion();
     } else if (message?.type === 'draft' && !session.host && !session.finished &&
-               (!session.shown || session.rated) && session.queue.has(message.id)) {
+               session.queue.has(message.id) && session.draftQuestion?.id !== message.id) {
         const question = questions.find(item => item.id === message.id);
         if (!question || !scenarioInputCount(question)) return;
-        session.shown = false;
         session.draftQuestion = question;
-        activeQuestion = question;
-        setLiveStatus('Your turn. Fill in the inputs and click Generate Question.');
-        setupCreativity(question.text);
-    } else if (message?.type === 'draft-values' && session.host && session.waitingForDraft &&
-               message.id === session.pendingQuestion?.id && validLiveValues(session.pendingQuestion, message.values)) {
-        session.waitingForDraft = false;
-        shareLiveScenario(message.values);
+        if (!session.shown) activeQuestion = question;
+        if (!session.shown || session.rated) showLiveDraft(session);
+    } else if (message?.type === 'draft-values' && session.host) {
+        const draft = session.draftQuestion;
+        if (session.shown && session.guestTurn && message.id === draft?.id && validLiveValues(draft, message.values)) {
+            session.draftValues = message.values;
+        } else if (session.waitingForDraft && message.id === session.pendingQuestion?.id &&
+                   validLiveValues(session.pendingQuestion, message.values)) {
+            session.waitingForDraft = false;
+            shareLiveScenario(message.values);
+        }
     } else if (message?.type === 'question' && !session.host && !session.finished) {
         const question = questions.find(item => item.id === message.id);
         const revision = message.revision ?? 0;
@@ -489,7 +493,13 @@ function receiveLiveMessage(session, message) {
         const fresh = session.queue.has(message.id) && (!session.shown || session.rated);
         if (!question || (!fresh && !revised)) return;
         if (!validLiveValues(question, message.values)) return;
-        session.draftQuestion = null;
+        if (revised && session.draftQuestion && !liveElement('setupPhase').classList.contains('hidden')) {
+            session.draftInputs = Array.from(document.querySelectorAll('#inputContainer input'), input => input.value);
+        } else if (fresh) {
+            session.draftQuestion = null;
+            session.draftInputs = null;
+            session.draftValues = null;
+        }
         session.queue.delete(question.id);
         activeQuestion = question;
         session.revision = revision;
@@ -507,9 +517,11 @@ function receiveLiveMessage(session, message) {
         if (session.editing) return;
         if (session.rated) {
             if (session.host) nextLiveQuestion();
-            else showLiveRatingWait(session);
+            else if (session.draftValues) showLiveDraft(session);
+            else if (!session.draftQuestion) showLiveRatingWait(session);
         } else {
             setLiveStatus(`${session.partnerName || 'Your partner'} is waiting. Choose Answered Confidently or Needs Review when you’re ready.`);
+            if (session.host) prepareLiveDraft(session);
         }
     } else if (message?.type === 'done' && !session.host && (!session.shown || session.rated)) {
         session.finished = true;
@@ -526,13 +538,54 @@ function validLiveValues(question, values) {
         values.every(value => typeof value === 'string' && value.length <= liveValueLimit);
 }
 
+function showLiveDraft(session) {
+    const partner = session.partnerName || 'your partner';
+    if (session.draftValues) {
+        waitForLiveQuestion(!session.shown || session.partnerRated
+            ? 'Inputs ready. Opening the shared question…'
+            : `Inputs ready. Waiting for ${partner} to rate the current question…`);
+        return;
+    }
+    setLiveStatus('Your turn. Fill in the inputs and click Generate Question.');
+    setupCreativity(session.draftQuestion.text);
+    if (session.draftInputs) {
+        document.querySelectorAll('#inputContainer input').forEach((input, index) => {
+            input.value = session.draftInputs[index] ?? '';
+        });
+        session.draftInputs = null;
+    }
+}
+
+function prepareLiveDraft(session) {
+    if (session.editing || session.draftQuestion ||
+        (session.guestTurn ? !session.partnerRated || !session.earlyDrafts : !session.rated)) return;
+    const shared = getLiveSharedQuestions().filter(question =>
+        currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter))));
+    if (!shared.length) return;
+    const order = { ...session.questionOrder };
+    const question = pickReviewQuestion(shared, order, currentFilter.length === 1);
+    if (!scenarioInputCount(question)) return;
+    session.questionOrder = order;
+    session.draftQuestion = question;
+    if (session.guestTurn) {
+        setLiveStatus(`${session.partnerName || 'Your partner'} is preparing the next question. Rate this question when you’re ready.`);
+        sendLive({ type: 'draft', id: question.id });
+    }
+    else showLiveDraft(session);
+}
+
 function nextLiveQuestion() {
     const session = liveSession;
     const allShared = getLiveSharedQuestions();
     const shared = allShared.filter(question => currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter))));
+    const draft = session.draftQuestion;
+    const draftValues = session.draftValues;
+    const drafting = draft && !session.guestTurn && !liveElement('setupPhase').classList.contains('hidden');
+    session.draftQuestion = null;
+    session.draftValues = null;
     session.pendingQuestion = null;
     session.shown = false;
-    if (!shared.length) {
+    if (!draft && !shared.length) {
         initChapterFilters();
         sendLiveChapterSummary();
         if (allShared.length) {
@@ -545,7 +598,7 @@ function nextLiveQuestion() {
         return;
     }
     const preferred = shared.find(question => question.id === session.preferred);
-    activeQuestion = pickReviewQuestion(shared, session.questionOrder, currentFilter.length === 1, preferred);
+    activeQuestion = draft ?? pickReviewQuestion(shared, session.questionOrder, currentFilter.length === 1, preferred);
     session.queue.delete(activeQuestion.id);
     session.pendingQuestion = activeQuestion;
     session.revision = 0;
@@ -553,10 +606,14 @@ function nextLiveQuestion() {
     session.partnerRated = false;
     initChapterFilters();
     sendLiveChapterSummary();
-    if (session.inputTurns && session.guestTurn && scenarioInputCount(activeQuestion)) {
+    if (draftValues) {
+        shareLiveScenario(draftValues);
+    } else if (session.inputTurns && session.guestTurn && scenarioInputCount(activeQuestion)) {
         session.waitingForDraft = true;
         waitForLiveQuestion(`${session.partnerName || 'Your partner'} is filling in the inputs.`);
-        sendLive({ type: 'draft', id: activeQuestion.id });
+        if (!draft) sendLive({ type: 'draft', id: activeQuestion.id });
+    } else if (drafting) {
+        setLiveStatus('Your turn. Fill in the inputs to prepare the shared scenario.');
     } else if (preferred && session.initialValues) {
         if (session.initialValues.every(value => value.length <= liveValueLimit)) {
             shareLiveScenario(session.initialValues);
@@ -602,17 +659,21 @@ function updateLiveChapters() {
 
 function shareLiveScenario(values) {
     const session = liveSession;
-    if (!session?.ready || (session.host ? session.waitingForDraft || (session.shown && !session.editing)
-        : session.draftQuestion !== activeQuestion)) return;
+    if (!session?.ready) return;
+    const drafting = session.draftQuestion && (!session.shown || session.rated) && !session.editing &&
+        (!session.host || !session.guestTurn);
+    if (!drafting && (!session.host || session.waitingForDraft || (session.shown && !session.editing))) return;
     if (values.some(value => value.length > liveValueLimit)) {
         showPhase('setupPhase');
         setLiveStatus('Keep each scenario entry to 500 characters or fewer.');
         return;
     }
-    if (!session.host) {
-        session.draftQuestion = null;
-        waitForLiveQuestion('Inputs sent. Opening the shared question…');
-        sendLive({ type: 'draft-values', id: activeQuestion.id, values });
+    if (drafting) {
+        if (session.draftValues) return;
+        session.draftValues = values;
+        showLiveDraft(session);
+        if (!session.host) sendLive({ type: 'draft-values', id: session.draftQuestion.id, values });
+        else saveLiveSession();
         return;
     }
     const revised = session.editing;
@@ -646,7 +707,8 @@ function updateLiveEditButton(session) {
 
 function editLiveScenario() {
     const session = liveSession;
-    if (!session?.host || !session.scenarioEdits || !session.shown || !currentScenarioValues.length) return;
+    if (!session?.host || !session.scenarioEdits || !session.shown || !currentScenarioValues.length ||
+        (session.draftQuestion && !session.guestTurn)) return;
     session.editing = true;
     setupCreativity(activeQuestion.text);
     document.querySelectorAll('#inputContainer input').forEach((input, index) => {
@@ -670,6 +732,7 @@ function cancelLiveScenarioEdit() {
     setLiveStatus(session.rated ? '' : session.partnerRated
         ? `${session.partnerName || 'Your partner'} is waiting for your response.`
         : liveRatingReminder);
+    prepareLiveDraft(session);
     saveLiveSession();
 }
 
@@ -724,4 +787,6 @@ function rateLiveQuestion(status) {
     sendLive({ type: 'rated', id: activeQuestion.id, revision: session.revision });
     retryGuestRating(session);
     if (session.host && session.partnerRated) nextLiveQuestion();
+    else if (session.host) prepareLiveDraft(session);
+    else if (session.draftQuestion) showLiveDraft(session);
 }

@@ -82,18 +82,59 @@ function browser(storage = new Map(), href = 'https://example.test/questions/?ch
         get session() { return run('liveSession'); } };
 }
 
-function host() {
+function host(editor = 'host') {
     const page = browser();
-    page.run(`startLiveSession(true, '${room}', 'host')`);
+    page.run(`startLiveSession(true, '${room}', '${editor}')`);
     const socket = page.sockets[0];
     socket.open();
     socket.receive({ type: 'inviting' });
     socket.receive({ type: 'connected' });
-    socket.receive({ type: 'profile', name: 'Partner', scenarioEdits: true, inputTurns: true, serverSeq: 1 });
+    socket.receive({ type: 'profile', name: 'Partner', scenarioEdits: true, inputTurns: true, earlyDrafts: true, serverSeq: 1 });
     socket.receive({ type: 'queue', ids: ['1', '2'], serverSeq: 2 });
     page.run("shareLiveScenario(['Alice'])");
     return page;
 }
+
+test('host can draft after rating and a partner rating preserves unfinished inputs', () => {
+    const page = host();
+    const socket = page.sockets[0];
+    page.run("rateLiveQuestion('confident')");
+    assert.equal(page.run('activeQuestion.id'), '1');
+    assert.equal(page.session.draftQuestion.id, '2');
+    assert.equal(page.node('setupPhase').classList.contains('hidden'), false);
+    page.inputs[0].value = 'Home';
+    socket.receive({ type: 'rated', id: '1', revision: 0, serverSeq: 3 });
+    assert.equal(page.inputs[0].value, 'Home');
+    page.run("shareLiveScenario(['Home'])");
+    assert.equal(socket.sent.filter(message => message.type === 'question').at(-1).id, '2');
+});
+
+test('guest can submit next inputs while the host still sees the current question', () => {
+    const page = host('turns');
+    const guest = browser(new Map(), `https://example.test/questions/#live=${room}`);
+    guest.run('openLiveInvite(); joinLiveInvite()');
+    const socket = page.sockets[0];
+    const peer = guest.sockets[0];
+    peer.open();
+    peer.receive({ type: 'connected' });
+    peer.receive(socket.sent.find(message => message.type === 'question'));
+    guest.run("rateLiveQuestion('confident')");
+    socket.receive(peer.sent.find(message => message.type === 'rated'));
+    peer.receive(socket.sent.find(message => message.type === 'draft'));
+    assert.equal(guest.node('setupPhase').classList.contains('hidden'), false);
+    assert.equal(guest.run('activeQuestion.id'), '1');
+    assert.equal(page.node('reviewPhase').classList.contains('hidden'), false);
+    guest.run("shareLiveScenario(['Home'])");
+    socket.receive(peer.sent.find(message => message.type === 'draft-values'));
+    assert.equal(socket.sent.filter(message => message.type === 'question').length, 1);
+    page.run("rateLiveQuestion('confident')");
+    const next = socket.sent.filter(message => message.type === 'question').at(-1);
+    peer.receive(next);
+    assert.equal(next.id, '2');
+    assert.deepEqual(next.values, ['Home']);
+    assert.equal(guest.session.rated, false);
+    assert.equal(guest.node('reviewPhase').classList.contains('hidden'), false);
+});
 
 test('live review closes the profile menu and moves progress until the session ends', () => {
     const page = browser();

@@ -895,9 +895,8 @@ A backup of your current progress will be saved as "${currentProfile}_${new Date
 
         function showPhase(phaseId) {
             const session = getLiveSession();
-            // Keep the shared question visible unless this participant is editing it.
             if (phaseId === 'setupPhase' && session?.ready && session.shown &&
-                !(session.host && session.editing)) return false;
+                !(session.host && session.editing) && !(session.rated && session.draftQuestion)) return false;
             ['setupPhase', 'reviewPhase', 'completionState'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
