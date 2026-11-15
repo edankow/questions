@@ -22,7 +22,7 @@
     <title>Kitzur Shulchan Aruch – Review with Scenarios</title>
     
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=mobile-live-details">
 
 
 <script src="questions.js"></script>
@@ -170,6 +170,9 @@
         </div>
         <button id="leaveLiveReview" class="btn-outline partner-review-button" onclick="endLiveReview()" hidden>Leave Live Review</button>
     </div>
+    <button id="liveDetailsToggle" type="button" aria-expanded="false" aria-controls="liveChapterControls liveProgressColumns">
+        <span id="liveDetailsSummary">Chapters and progress</span>
+    </button>
     <div class="live-banner-layout">
         <div>
             <div id="liveChapterControls" class="chapter-picker-row"></div>
@@ -215,6 +218,7 @@
             <div id="finalQuestion"></div>
             <div id="sourceCitation" style="text-align: left; margin-top: 10px;"></div>
         </div>
+        <p id="liveRatingReminder" class="stats">Choose Answered Confidently or Needs Review when you’re ready.</p>
         <div class="actions">
 	    <div class="tooltip-wrapper">
 	        <button class="btn-success" onclick="handleResponse('confident')">Answered Confidently</button>
@@ -280,6 +284,7 @@ function init() {
 }
 
 function initChapterFilters() {
+    const filter = window.getLiveChapterSummary?.()?.filter ?? currentFilter;
     const chapters = [...new Set(questions.map(q => q.chapter))].sort((a,b) => a - b);
     const availableRows = document.getElementById('availableChapters');
     const unavailableRows = document.getElementById('unavailableChapterRows');
@@ -303,8 +308,8 @@ function initChapterFilters() {
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.value = value;
-        input.checked = value === 'all' ? currentFilter === 'all'
-            : currentFilter !== 'all' && currentFilter.includes(value);
+        input.checked = value === 'all' ? filter === 'all'
+            : filter !== 'all' && filter.includes(value);
         input.onchange = () => updateFilterMode(value, input.checked);
         label.append(input, document.createTextNode(text));
         availableRows.appendChild(label);
@@ -326,12 +331,9 @@ function initChapterFilters() {
             ? `Chapter ${chapterNumber} — ${chapterName}`
             : `Chapter ${chapterNumber}`;
 
-        const selected = currentFilter !== 'all' && currentFilter.includes(String(Number(ch)));
+        const selected = filter !== 'all' && filter.includes(String(Number(ch)));
         addChoice(String(Number(ch)), label, !availableChapters.has(ch) && !(shared && selected));
     });
-    document.getElementById('chapterFilterSummary').textContent = currentFilter === 'all'
-        ? 'Shuffling all chapters'
-        : `${currentFilter.length === 1 ? 'Chapter' : 'Chapters'} ${currentFilter.join(', ')}`;
     filterChapterOptions();
     updateProgressStats();
 }
@@ -360,17 +362,22 @@ function filterChapterOptions() {
 chapterSearch.addEventListener('input', filterChapterOptions);
 
 function updateProgressStats() {
-    const shared = window.getLiveSharedQuestions?.();
-    const selectedQuestions = (shared ?? questions).filter(q => currentFilter === 'all'
-        || currentFilter.includes(String(Number(q.chapter))));
     renderProgressStats('progressContainer', questions);
+    const live = window.getLiveChapterSummary?.();
     const now = Date.now();
     const profileData = profiles[currentProfile] || {};
-    const available = shared ? selectedQuestions.length
-        : selectedQuestions.filter(q => isQuestionAvailable(profileData[q.id], now)).length;
-    const displayedCount = currentFilter === 'all' && available > 500 ? 'more than 500' : available;
-    document.getElementById('chapterAvailableCount').textContent =
-        `(${displayedCount} ${available === 1 ? 'question' : 'questions'})`;
+    const filter = live ? live.filter : currentFilter;
+    const available = live ? live.count : questions.filter(q =>
+        (filter === 'all' || filter.includes(String(Number(q.chapter)))) &&
+        isQuestionAvailable(profileData[q.id], now)).length;
+    const chapterLabel = filter === null ? 'Shared chapters' : filter === 'all'
+        ? 'Shuffling all chapters'
+        : `${filter.length === 1 ? 'Chapter' : 'Chapters'} ${filter.join(', ')}`;
+    const displayedCount = !live && filter === 'all' && available > 500 ? 'more than 500' : available;
+    const questionCount = available === null ? '' : `${displayedCount} ${available === 1 ? 'question' : 'questions'}`;
+    document.getElementById('chapterFilterSummary').textContent = chapterLabel;
+    document.getElementById('chapterAvailableCount').textContent = questionCount ? `(${questionCount})` : '';
+    document.getElementById('liveDetailsSummary').textContent = questionCount ? `${chapterLabel} · ${questionCount}` : chapterLabel;
 }
 
 function isQuestionAvailable(data, now, masteredMode = reviewMasteredMode, ignoreDelay = ignoreTimestamps) {
@@ -1280,7 +1287,7 @@ document.getElementById('scenarioInstructions').addEventListener('click', event 
 });
 
     </script>
-    <script src="live-review.js?v=empty-room-cleanup"></script>
+    <script src="live-review.js?v=shared-chapter-summary"></script>
 
 </body>
 

@@ -39,10 +39,18 @@ function liveQueue() {
     ).map(question => question.id);
 }
 
+const liveRatingReminder = liveElement('liveRatingReminder').textContent;
+
+function renderLiveStatus(message) {
+    const status = liveElement('liveStatus');
+    status.textContent = message;
+    status.classList.toggle('live-rating-reminder', message === liveRatingReminder);
+}
+
 function setLiveStatus(message) {
     if (liveSession) liveSession.status = message;
     liveElement('livePairingStatus').textContent = message;
-    liveElement('liveStatus').textContent = message;
+    renderLiveStatus(message);
 }
 
 function startLiveHost() {
@@ -165,10 +173,10 @@ function startLiveSession(host, room, editor, saved = null) {
         activeQuestion = questions.find(question => question.id === saved.activeQuestion) || null;
         currentScenarioValues = saved.values || [];
         updateProfileDropdown();
-        initChapterFilters();
     }
     liveSession = session;
     setLiveMenuState(session);
+    initChapterFilters();
     updateLiveSessionProgress(session);
     liveElement('liveProgressColumns').hidden = false;
     const url = new URL(location.href);
@@ -212,7 +220,7 @@ function initializeLivePair(session) {
     waitForLiveQuestion(session.host
         ? 'Connected. Finding questions due for both of you…'
         : 'Connected. Waiting for the first shared question.');
-    sendLive({ type: 'profile', name: currentProfile.trim().slice(0, 120) || 'Guest', scenarioEdits: true, inputTurns: true });
+    sendLiveProfile(session);
     if (!session.host) sendLive({ type: 'queue', ids: [...session.queue] });
 }
 
@@ -267,18 +275,20 @@ function connectLiveSession(session) {
                 liveElement('liveShare').value = url.href;
                 liveElement('liveShareControls').hidden = false;
             }
-            liveElement('liveStatus').textContent = message.partnerOnline ? session.status || 'Reconnected.'
-                : `Waiting for ${session.partnerName || 'your partner'} to reconnect. Your place is saved.`;
+            renderLiveStatus(message.partnerOnline ? session.status || 'Reconnected.'
+                : `Waiting for ${session.partnerName || 'your partner'} to reconnect. Your place is saved.`);
             if (message.paired && session.host && session.shown && session.rated && session.partnerRated && !session.editing) {
                 nextLiveQuestion();
             } else if (message.paired && message.partnerOnline) {
+                if (session.host && session.partnerQueue) sendLiveProfile(session);
                 resendLiveRevision(session);
             }
         } else if (message?.type === 'partner-disconnected') {
-            liveElement('liveStatus').textContent = `${session.partnerName || 'Your partner'} disconnected. Waiting for them to reconnect…`;
+            renderLiveStatus(`${session.partnerName || 'Your partner'} disconnected. Waiting for them to reconnect…`);
         } else if (message?.type === 'partner-reconnected') {
             initializeLivePair(session);
-            liveElement('liveStatus').textContent = session.status || `${session.partnerName || 'Your partner'} reconnected.`;
+            renderLiveStatus(session.status || `${session.partnerName || 'Your partner'} reconnected.`);
+            if (session.host && session.partnerQueue) sendLiveProfile(session);
             resendLiveRevision(session);
         } else if (session.ready) {
             receiveLiveMessage(session, message);
@@ -293,9 +303,9 @@ function connectLiveSession(session) {
             return;
         }
         liveElement('liveBanner').hidden = false;
-        liveElement('liveStatus').textContent = session.retries < 6
+        renderLiveStatus(session.retries < 6
             ? 'Connection interrupted. Reconnecting…'
-            : 'Could not reconnect. Reload to try again, or leave Live Review.';
+            : 'Could not reconnect. Reload to try again, or leave Live Review.');
         if (session.retries < 6) {
             session.retryTimer = setTimeout(() => {
                 if (session === liveSession) connectLiveSession(session);
@@ -350,6 +360,7 @@ function setLiveMenuState(session) {
     const infoButton = liveElement('studyInfoButton');
     const studyMenuBar = liveElement('studyMenuBar');
     chapterFilter.open = false;
+    liveElement('liveDetailsToggle').setAttribute('aria-expanded', 'false');
     chapterFilter.inert = Boolean(session && !session.host);
     if (session) {
         liveElement('liveChapterControls').append(chapterFilter, infoButton);
@@ -374,6 +385,13 @@ function setLiveMenuState(session) {
     profileSwitch.open = false;
     profileSwitch.inert = Boolean(session);
 }
+
+liveElement('liveDetailsToggle').addEventListener('click', event => {
+    const toggle = event.currentTarget;
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    if (expanded) liveElement('chapterFilter').open = false;
+});
 
 liveElement('liveDialog').addEventListener('cancel', event => {
     event.preventDefault();
@@ -414,6 +432,24 @@ function setLiveRatingEnabled(enabled) {
     liveElement('liveRatingWait').hidden = enabled;
 }
 
+function getLiveChapterSummary() {
+    const session = liveSession;
+    if (!session) return null;
+    if (!session.host) return session.chapterSummary ?? { filter: null, count: null };
+    const shared = getLiveSharedQuestions();
+    const count = shared?.filter(question =>
+        currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter)))).length;
+    return { filter: currentFilter, count: count ?? null };
+}
+
+function sendLiveProfile(session) {
+    const message = {
+        type: 'profile', name: currentProfile.trim().slice(0, 120) || 'Guest', scenarioEdits: true, inputTurns: true
+    };
+    if (session.host && session.partnerQueue) message.chapterSummary = getLiveChapterSummary();
+    sendLive(message);
+}
+
 function receiveLiveMessage(session, message) {
     if (message?.type === 'profile' && typeof message.name === 'string' &&
         message.name.trim() && message.name.length <= 120) {
@@ -423,6 +459,15 @@ function receiveLiveMessage(session, message) {
         session.scenarioEdits = message.scenarioEdits === true;
         session.inputTurns = message.inputTurns === true;
         updateLiveEditButton(session);
+        const summary = message.chapterSummary;
+        if (!session.host && Number.isSafeInteger(summary?.count) && summary.count >= 0 &&
+            summary.count <= questions.length && (summary.filter === 'all' ||
+                (Array.isArray(summary.filter) && summary.filter.length > 0 &&
+                    summary.filter.length <= questions.length &&
+                    summary.filter.every(chapter => typeof chapter === 'string' && /^\d+$/.test(chapter))))) {
+            session.chapterSummary = summary;
+            initChapterFilters();
+        }
     } else if (message?.type === 'queue' && session.host && !session.partnerQueue) {
         if (!Array.isArray(message.ids) || message.ids.length > questions.length ||
             !message.ids.every(id => typeof id === 'string')) return;
@@ -494,6 +539,7 @@ function nextLiveQuestion() {
     session.shown = false;
     if (!shared.length) {
         initChapterFilters();
+        sendLiveProfile(session);
         if (allShared.length) {
             waitForLiveQuestion('No shared questions are due in these chapters. Choose another chapter to continue.');
             return;
@@ -511,6 +557,7 @@ function nextLiveQuestion() {
     session.rated = false;
     session.partnerRated = false;
     initChapterFilters();
+    sendLiveProfile(session);
     if (session.inputTurns && session.guestTurn && scenarioInputCount(activeQuestion)) {
         session.waitingForDraft = true;
         waitForLiveQuestion(`${session.partnerName || 'Your partner'} is filling in the inputs.`);
@@ -538,15 +585,19 @@ function getLiveSharedQuestions() {
 
 function updateLiveChapters() {
     const session = liveSession;
-    if (!session.host || !session.partnerQueue || session.finished) return;
+    if (!session.host || !session.partnerQueue) return;
     session.questionOrder.count = 0;
     session.questionOrder.lastIndex = -1;
-    if (session.shown || session.waitingForDraft) return;
+    if (session.shown || session.waitingForDraft || session.finished) {
+        sendLiveProfile(session);
+        return;
+    }
     if (session.pendingQuestion) {
         const question = session.pendingQuestion;
         if (currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter)))) {
             session.questionOrder.count = 1;
             session.questionOrder.lastIndex = questions.indexOf(question);
+            sendLiveProfile(session);
             return;
         }
         session.queue.add(question.id);
@@ -623,7 +674,7 @@ function cancelLiveScenarioEdit() {
     showPhase('reviewPhase');
     setLiveStatus(session.rated ? '' : session.partnerRated
         ? `${session.partnerName || 'Your partner'} is waiting for your response.`
-        : 'Choose Answered Confidently or Needs Review when you’re ready.');
+        : liveRatingReminder);
     saveLiveSession();
 }
 
@@ -633,7 +684,7 @@ function showLiveRating(session) {
     session.partnerRated = false;
     setLiveRatingEnabled(true);
     updateLiveEditButton(session);
-    setLiveStatus('Choose Answered Confidently or Needs Review when you’re ready.');
+    setLiveStatus(liveRatingReminder);
 }
 
 function showLiveRatingWait(session) {

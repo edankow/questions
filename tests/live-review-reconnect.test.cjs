@@ -16,11 +16,18 @@ function browser(storage = new Map(), href = 'https://example.test/questions/?ch
     const node = id => {
         if (!nodes.has(id)) {
             const classes = new Set(['setupPhase', 'reviewPhase', 'completionState'].includes(id) ? ['hidden'] : []);
+            const attributes = new Map();
+            const events = new Map();
             nodes.set(id, {
-                hidden: true, value: '', textContent: '', disabled: false,
+                hidden: true, value: '', disabled: false,
+                textContent: id === 'liveRatingReminder' ? html.match(/id="liveRatingReminder"[^>]*>([^<]+)/)[1] : '',
+                setAttribute: (name, value) => attributes.set(name, value),
+                getAttribute: name => attributes.get(name),
+                addEventListener: (type, handler) => events.set(type, handler),
+                click() { events.get('click')?.({ currentTarget: this }); },
                 classList: { add: value => classes.add(value), remove: value => classes.delete(value),
                     contains: value => classes.has(value), toggle: (value, on) => on ? classes.add(value) : classes.delete(value) },
-                addEventListener() {}, close() { this.open = false; }, showModal() { this.open = true; },
+                close() { this.open = false; }, showModal() { this.open = true; },
                 reset() {}, focus() {},
                 append(...children) { children.forEach(child => { child.parentNode = this; }); },
                 prepend(child) { child.parentNode = this; },
@@ -106,6 +113,19 @@ test('live review closes the profile menu and moves progress until the session e
     assert.equal(page.node('liveBannerHeader').hidden, true);
     assert.equal(page.node('liveProfile').hidden, true);
     assert.equal(progress.parentNode, menu);
+});
+
+test('live details start collapsed and close the chapter picker when collapsed again', () => {
+    const page = host();
+    const toggle = page.node('liveDetailsToggle');
+    const picker = page.node('chapterFilter');
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    toggle.click();
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    picker.open = true;
+    toggle.click();
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(picker.open, false);
 });
 
 test('host reload retains its role, question, rating, chapters, and queued sends', () => {
