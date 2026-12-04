@@ -801,7 +801,7 @@ KSA010022261101799, "[man2] gets to shul and it's time for him to put on tefilli
 KSA010023261101800, "[man3] has [feces or urine] on his [body part]. Can he put on tefillin?", 10, 23
 KSA010023261101801, "[man4] puts on tefillin and now he needs to fart. What can he do?", 10, 23
 KSA010023261101802, "[man2] has diarrhea and is unable to completely stop defecating. Can he put on tefillin?", 10, 23
-KSA010023261101803, "[man2] has diarrhea and can keep his body clean from defecating for a few minutes. How will he daven? When will he put on tefillin?", 10, 23
+KSA010023261101803, "[man2] has diarrhea and can keep his body clean from defecating at least for a few minutes. How will he daven? When will he put on tefillin?", 10, 23
 KSA010023261101804, "[man4] is sick with [a sickness]. He doesn't have diarrhea, so his body is clean of feces, but he's hurting and doesn't have a lot of capacity to focus at the moment. Will he put on tefillin at shacharit?", 10, 23
 KSA010023261101805, "[man5] is sick with [a painful medical symptom]. His body is clean of urine or feces. He's sick, but he can still focus. Will he put on tefillin today?", 10, 23
 KSA010024261101806, "[man2]'s son [man6] is ready for tefillin. Who needs to buy tefillin for [man6]?", 10, 24
@@ -831,22 +831,22 @@ KSA011011261101829, "[person]'s [kind of room] is separated from the [kind of ro
 KSA011011261101830, "[person]'s [kind of room1] is very large. [person] decides to divide the room into two new rooms and builds a new wall in the [kind of room1] that extends from the left wall of the [kind of room1] toward the right wall, leaving a gap between the right wall and the right edge of the new wall. Does this gap need a mezuzah?", 11, 11
 KSA011011261101831, "[a talmid chacham] isn't sure if a mezuzah is required for his [door], because there are different opinions brought down from the Torah. When [a talmid chacham] attaches the mezuzah to his [door], does it need a beracha? How will he make a beracha on it?", 11, 11
 KSA011012261101832, "[person4]'s [kind of room] entrance is arched, and at a point [a length more than ten tefachim] high, the entrance remains [a length more than four tefachim] wide. Does the entranceway require a mezuzah?", 11, 12
-KSA011012261101833, "[person5] built a little [kind of room] for his [family member] [name], with an arched entranceway that remains four tefachim wide at a height of ten tefachim. Does this entrance require a mezuzah?", 11, 12
+KSA011012261101833, "[person5] built a little [kind of room] for their [family member], with an arched entranceway that remains four tefachim wide at a height of ten tefachim. Does this entrance require a mezuzah?", 11, 12
 KSA011012261101834, "[person]'s [kind of room] has an entranceway 4 tefachim wide and 10 tefachim high. The top of the entranceway is arched. Where will [person] attach the mezuzah?", 11, 12
 KSA011012261101835, "[person2]'s [commercial product] shop has a single entrance located on the [direction] side of the building. The entranceway is rather tall and while the [left or right] doorpost goes straight up to the lintel, the other doorpost goes up only [a length at least an amah] before turning horizontally in the wall, extending into the wall [a length at least an amah2], and then continuing up to meet the lintel. Does [person2] need to put up a mezuzah?", 11, 12
 KSA011012261101836, "[person4] has a store where he/she sells [a commercial product]. Customers come in the front door, which has a normal right doorpost. However, the left doorpost of the front door extends up from the ground [a distance at least two tefachim], inward horizontally [a length at least one amah] into the wall, and then continues upward to meet the lintel. Where would [person4] put up a mezuzah?", 11, 12
 KSA011012261101837, "[person5] runs a [kind of shop] in the [first floor or basement or tenth floor et cetera] of the [name of a building]. The shop has a single entrance into the [name of a building] [parking lot or front yard or other outer area of a building]. The left doorpost extends straight up to the lintel, while the right doorpost extends upward [a length at least ten tefachim] up from the ground, then inward [a length at least an amah] horizontally into the wall, and then continues upward [a length at least four tefachim] to the lintel. Where does [person5] put the mezuzah for this doorway?", 11, 12
-KSA011012261101838, "[person6] owns a shop in [an area of town] selling [a commercial product2]. The single entrance into the [a commerical product2] shop is a wide doorway, with the left doorpost extending up to the lintel directly. The right doorpost extends upward [a length less than ten tefachim] from the ground, then extends horizontally into the wall [a length at least one amah], and then continues upward [a length at least ten tefachim] to the lintel. Where does [person6] put the mezuzah for this doorway?", 11, 12
+KSA011012261101838, "[person6] owns a shop in [an area of town] selling [a commercial product2]. The single entrance into the [a commercial product2] shop is a wide doorway, with the left doorpost extending up to the lintel directly. The right doorpost extends upward [a length less than ten tefachim] from the ground, then extends horizontally into the wall [a length at least one amah], and then continues upward [a length at least ten tefachim] to the lintel. Where does [person6] put the mezuzah for this doorway?", 11, 12
 KSA011013261101839, "The entrance from [person7]'s [kind of room] to his/her [kind of room2] doesn't have a door. Does it need a mezuzah?", 11, 13
 KSA011013261101840, "When [two people] move into their [kind of dwelling place], the doorway into their [kind of living space room] is missing a door. Can they put up the mezuzah before the door is put up?", 11, 13
 KSA011013261101841, "[man3] puts up a mezuzah in the doorway between the [kind of room] and the [kind of room2] of his new house. Since the house is still under construction, there isn't a lintel over the doorway--the doorway just consists of posts on either side. Is the mezuzah kosher?", 11, 13
 KSA011013261101842, "[person] is doing some work on his/her [kind of dwelling], and there is an entrance from his/her [kind of room1] into his/her [kind of room2]. The left doorpost and wall of the entrance are removed temporarily. After the work is finished, the left doorpost and wall are put up again. Is the mezuzah kosher?", 11, 13
 KSA011013261101843, "[person2] is building a [kind of dwelling], and there is an entrance from the [kind of room2] into the [kind of room3]. The left doorpost and wall of the entrance have not yet been added. The mezuzah is put up on the right doorpost. Is the mezuzah kosher?", 11, 13
-KSA011013261101844, "[person] is putting up a one-room house for [a group of people]. He puts up the front wall of the house and the side wall of the house, but leaves the back wall for last since it's gonna be made of a different material. Therefore, he cuts out the doorway and installs the door for the front of the house while the back wall still isn't installed. He puts up a mezuzah on the front door. Is it kosher?", 11, 13
-KSA011014261101845, "[person1] builds a temporary [kind of house] to use for [something that a temporary house is used for]. Does this [kind of hoiuse] need a mezuzah?", 11, 14
-KSA011014261101846, "[person2] puts up a sukkah for sukkot in [month of the year] and puts up a covering of [something that can be used for sukkah schach] after Yom Kippur on the sukkah. When should he put up the mezuzah?", 11, 14
+KSA011013261101844, "[person] is putting up a one-room house for [a group of people]. They put up the front wall of the house and the side wall of the house, but leaves the back wall for last since it's gonna be made of a different material. Therefore, they cut out the doorway and install the door for the front of the house while the back wall still isn't installed. They put up a mezuzah on the front door. Is it kosher?", 11, 13
+KSA011014261101845, "[person1] builds a temporary [kind of house] to use for [something that a temporary house is used for]. Does this [kind of house] need a mezuzah?", 11, 14
+KSA011014261101846, "[person2] puts up a sukkah for sukkot in [month of the year] and puts up a covering of [something that can be used for sukkah schach] after Yom Kippur on the sukkah. When should they put up the mezuzah?", 11, 14
 KSA011014261101847, "[place] has a [kind of seasonal sales event]. Like the rest of the traders, [person2] puts up a temporary shop at the [kind of seasonal sales event] for his commercial dealings. Does this shop need a mezuzah?", 11, 14
-KSA011014261101848, "[place2] has an outdoor marketplace where sales events occur seasonally. For most of the year, the marketplace is abandoned. [person3] has a shop that he put up in this marketplace and that he uses for sales of [kind of commerical goods] during the seasonal sales events. Does this shop need a mezuzah?", 11, 14
+KSA011014261101848, "[place2] has an outdoor marketplace where sales events occur seasonally. For most of the year, the marketplace is abandoned. [person3] has a shop that they put up in this marketplace and that they use for sales of [kind of commerical goods] during the seasonal sales events. Does this shop need a mezuzah?", 11, 14
 KSA011014261101849, "[place3] has a [kind of place where a commercial establishment would be located year-round]. [person4] has a shop where he/she sells [kind of commercial goods2] in this [kind of place where a commercial establishment would be located year-round]. Does his/her shop require a mezuzah?", 11, 14
 KSA011015261101850, "[person5] sells [kind of commercial goods sold outdoors], and he/she puts up a stand to sell the [kind of commercial goods sold outdoors]. The stand has three walls and an open fourth side with columns holding up the ceiling on the fourth side. Does the opening of the fourth side get a mezuzah?", 11, 15
 KSA011015261101851, "[person5] builds a rectangular stand with four sides. Three of the sides are fully enclosed by a wall. On the fourth side, two columns hold up the roof, which is [height of the roof0859]. A wall [a second height less than the first height0859] tall connects the bottom halves of the columns to the walls of the 1st and 3rd sides of the stand. Does the opening between the columns need a mezuzah?", 11, 15
@@ -874,8 +874,8 @@ KSA011017261101872, "[person] has a room in his/her house where s/he stores stra
 KSA011017261101873, "[person] has a room for storing wood. Will [person] attach a mezuzah to the entrance to this room? Will [person] make a beracha when s/he attaches the mezuzah?", 11, 17
 KSA011017261101874, "[person1] has a room used to store [a kind of drink]. Will [person1] put up a mezuzah in this room's entrance? Will [person1] make a beracha on putting up the mezuzah?", 11, 17
 KSA011018261101875, "[person2] has a room where his/her two babies [person3] and [person4] [verb for an activity that babies do] during the day. What will [person2] make sure to do with the mezuzah for this room?", 11, 18
-KSA011018261101876, "[person2] and is/her family sometimes bathe in [a piece of equipment that people bathe in] in [person2]'s [kind of room that needs a mezuzah]. What will [person2] make sure to do with the mezuzah for this room?", 11, 18
-KSA011018261101877, "[person1] sometimes urinates in [person]'s [kind of room that requires a mezuzah]. What will [person1] make sure to do with the mezuzah in [pesron]'s [kind of room that requires a mezuzah]?", 11, 18
+KSA011018261101876, "[person2] and his/her family sometimes bathe in [a piece of equipment that people bathe in] in [person2]'s [kind of room that needs a mezuzah]. What will [person2] make sure to do with the mezuzah for this room?", 11, 18
+KSA011018261101877, "[person1] sometimes urinates in [person]'s [kind of room that requires a mezuzah]. What will [person1] make sure to do with the mezuzah in [person]'s [kind of room that requires a mezuzah]?", 11, 18
 KSA011018261101878, "[person1] designated the [kind of room that normally requires a mezuzah] of his/her [dwelling where a person lives] as the room for urination. Will [person1] put up a mezuzah in the [kind of room that normally requires a mezuzah]?", 11, 18
 KSA011018261101879, "When [person] wants to bathe in his/her family's [dwelling place], s/he bathes in the [implement used by a person to wash his or her naked body] in his/her [kind of room that normally requires a mezuzah1]. Will [person] put up a mezuzah in the entrance to his/her [kind of room that normally requires a mezuzah1]?", 11, 18
 KSA011019261101880, "[person] shares a [kind of room that normally requires a mezuzah] with [person6], who is a [kind of non Jew]. Will [person] make sure there is a mezuzah in the entrance to the shared [kind of room that normally requires a mezuzah]?", 11, 19
@@ -927,204 +927,204 @@ KSA012005261101925, "[man2] washed his hands this morning with water up to the w
 KSA012005261101926, "[man] washsed his hands this morning with water up to the wrist. Later today, he scratched his head. Does he need to wash his hands again before [one of the daily tefillos]?", 12, 5
 KSA012005261101927, "[man2] washed his hands this morning with water past his [an anatomical part of the hand] but not up to his wrist. Does he need to wash his hands with water up to his wrist before davening [one of the daily tefillos2]?", 12, 5
 KSA012005261101928, "[man3] is travelling from [place] to [place2]. He plans to stop and spend several hours in a small town called [name of town] on the way. It's time for [one of the three daily tefillos], but he doesn't have water to wash his hands. If he travels another [amount of time less than seventy minutes] toward [place2], he can get water to wash his hands before he needs to daven [one of the three daily tefillos]. Can he stay and daven in [name of town] without water?", 12, 5
-KSA012005261101929, "[man3] is travelling from place1] to [place3]. He plans to stop and spend several hours in a small town called [name of town2] on the way. It's time for [one of the three daily tefillos], but he doesn't have water to wash his hands. If he travels another [amount of time from seventy to three hundred minutes] toward [place3], he can get water to wash his hands before he needs to daven [one of the three daily tefillos]. Can he stay and daven in [name of town2] without water?", 12, 5
-KSA012005261101930, "[man] is travelling from [place2[ to [place4] and doesn't have water to wash his hands for tefillah. As long as he stays on his route to [place4], he won't be able to get water for washing, but if he goes [amount of time more than eighteen minutes] off the route he can probably find a [kind of building with water] or something to wash his hands. Will he go out of his way to wash his hands before tefillah?", 12, 5
+KSA012005261101929, "[man3] is travelling from [place1] to [place3]. He plans to stop and spend several hours in a small town called [name of town2] on the way. It's time for [one of the three daily tefillos], but he doesn't have water to wash his hands. If he travels another [amount of time from seventy to three hundred minutes] toward [place3], he can get water to wash his hands before he needs to daven [one of the three daily tefillos]. Can he stay and daven in [name of town2] without water?", 12, 5
+KSA012005261101930, "[man] is travelling from [place2] to [place4] and doesn't have water to wash his hands for tefillah. As long as he stays on his route to [place4], he won't be able to get water for washing, but if he goes [amount of time more than eighteen minutes] off the route he can probably find a [kind of building with water] or something to wash his hands. Will he go out of his way to wash his hands before tefillah?", 12, 5
 KSA012005261101931, "When it's time to daven [one of the three daily tefillos], [man] can't wash his hands because [a reason that a man cannot get water to wash his hands at shul]. If he can get water to wash his hands before [one of the three daily tefillos] if he goes [amount of time up to eighteen minutes] away to a different shul, will he do that?", 12, 5
-KSA012007261101932, "[man] davens [one of the tefillos] with a minyan at [a place where a minyan is held]. Will HKBH potentially scorn [a man]'s prayers?", 12, 7`;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+KSA012007261101932, "[man] davens [one of the tefillos] with a minyan at [a place where a minyan is held]. Will HKBH potentially scorn [man]'s prayers?", 12, 7
+KSA012005261203933, "When it's time to daven [one of the three daily tefillos], [man] can't wash his hands because [a reason water is unavailable at someone's shul]. If he can get water to wash his hands before maariv if he goes [an amount of time more than eighteen minutes] away to a different shul, will he to do that?", 12, 5
+KSA012005261203934, "[man] needs to wash his hands for [one of the three daily tefillos], but he needs to daven within the next [amount of time less than eighteen minutes] and doesn't have time to get water. What will he do?", 12, 5
+KSA012006261203935, "[man2] washed his hands properly in the morning and then went to learn [an area of Torah study] with his chevrusa [man]. He didn't guard his hands to ensure they didn't touch anything that would make him need to wash while he was learning. Will he wash his hands before [one of the three daily tefillos2]?", 12, 6
+KSA012006261203936, "[man] washed his hands properly in the morning and then went to [verb, do an activity]. Will he wash his hands again before davening [one of the three daily tefillos3]?", 12, 6
+KSA012006261203937, "[man] scratched [part of a man's body that is usually dirty] with his hand. [a shul] is about to daven [one of the three daily tefillos]. Will [man] go wash his hands and miss davening with the shul, or go to shul and just wipe his hands on something?", 12, 6
+KSA012006261203938, "[man2] washed his hands properly in the morning and then didn't pay attention to guard them from touching his body. If he goes to wash his hands with water now, he'll miss davening [one of the three daily tefillos3] with the minyan. Will he wash them with water and miss davening with the shul, or go to shul and just wipe his hands on something?", 12, 6
+KSA012007261203939, "[man] struggles to go to shul for shacharit with a minyan because [a reason that a man doesn't like going to shul for shacharit every day]. Will he go to shul?", 12, 7
+KSA012007261203940, "[man] is uncomfortable going to shul for [mincha or maariv], because [a reason that a man is inconvenienced by going to shul for mincha or maariv]. What will he do?", 12, 7
+KSA012007261203941, "[man] works in [name of a place], where there is a minyan at [time of day]. [man] can't go to the minyan because he is required to [verb, do an activity done at work] until just before [time of day]. When will [man] daven?", 12, 7
+KSA012008261203942, "[man] has been travelling all day from [place1] on his way over several days to [place2]. He gets to [name of a rest stop], where he wants to stop and rest. However, he needs to travel [number from five to seventy] minutes ahead to get to [name of a town] if he wants to daven mincha with a minyan. If he keeps travelling to [name of a town], he will be able to stop and rest there instead before he needs to stop travelling for the day. What will [man] do?", 12, 8
+KSA012008261203943, "[man2] is travelling to [place2] and reaches [place1], where he wants to stay for now. If he stays in [place1], he won't be able to daven mincha with a minyan, but if he goes ahead [number from forty to ninety] minutes he can daven mincha with a minyan in [place3]. However, if he goes to [place3] for mincha, he would have to keep travelling alone at night to get to a place he can stay and rest. What will [man2] do?", 12, 8
+KSA012008261203944, "[man] is travelling to [place1] and reaches [place2], where he wants to stop. However, if he wants to daven mincha with a minyan, he would need to head [number from two to twenty] minutes out of his way. What will he do?", 12, 8
+KSA012008261203945, "[man] is travelling from [place] to [place1]. If he stays in [place] until mincha, he can daven mincha with a minyan. He can also wait to get to [place1] and daven with a minyan there. What will he do?", 12, 8
+KSA012008261203946, "[man] is travelling and reaches [place2]. If he stays in [place2] he can daven mincha with a minyan, and still get where he needs to end up by nightfall. If he travels onward to [place3] he won't be able to daven with a minyan. Can he travel to [place3] and miss davening with a minyan?", 12, 8
+KSA012008261203947, "[man3] is driving and arrives in [place1] where there is a minyan for mincha. If he keeps driving further to [place2] he won't be able to daven with a minyan. If he stays in [place1] until mincha, he won't get to [place2] before nightfall and will have to keep going in the dark. Does he need to stay in [place1] for mincha?", 12, 8
+KSA012009261203948, "[man] finds himself in a [kind of neighborhood] with some paths, a [thing found in neighborhood1], a [kind of outdoor area], a [kind of building found in a neighborhood], a [kind of building found around town], a shul, and a beis medrash. Where will [man] daven [one of the tefillos]?", 12, 9
+KSA012009261203949, "[man] was busy when the local shul davened [one of the tefillos], so now he wants to daven [one of the tefillos] on his own about an hour later. Where will he daven [one of the tefillos] on his own?", 12, 9
+KSA012009261203950, "[city] has a large shul with about a [number from twenty to a thousand] families, as well as a small beis medrash where [man2] and a few of his friends often gather to study Torah. [man2] and his friends are thinking about starting a small minyan in the beis medrash. Where should they daven [one of the tefillos]?", 12, 9
+KSA012009261203951, "[man] lives in [city2], where there are numerous large and small shuls and batei medrash. [man] doesn't have a specific beis medrash that he normally learns in. Where should he daven [one of the tefillos] on [day of the week]?", 12, 9
+KSA012009261203952, "[man2] lives in [town1] about [number from two to ten] minutes away from the shul [shul1]. The shul [shul2] is [number from eleven to twenty] minutes away, and the [shul3] shul is [number from twenty-one to thirty-five] minutes away. Where should [man2] daven [one of the tefillos2] on [day of the week2]?", 12, 9
+KSA012009261203953, "[man] is [doing an activity] and plans to go to [one of the tefillos] at shul after he stops [doing an activity]. [one of the tefillos] is called for [a time that the tefillah would normally be davened]. When will [man] stop [doing an activity] and go to [one of the tefillos]?", 12, 9
+KSA012009261203954, "[name of man] goes to Shacharit and maariv on time every day at shul. He stays at shul until after davening and behaves in shul with decorum. How long will [name of man] live?", 12, 9
+KSA012010261203955, "[man] lives halfway between two shuls, called [shul1] and [shul2]. [shul1] is slightly closer but [man] has more friends at [shul2]. [man] sometimes has time to make it to [shul2], but sometimes doesn't have time to go past [shul1]. Where will [man] generally daven?", 12, 10
+KSA012010261203956, "[man2] lives in a town with several shuls. He's lived there for many years and is familiar with all of them. Can he go to different shuls to daven from day to day and week to week depending what he's in the mood for?", 12, 10
+KSA012010261203957, "[man3] consistently davens at [name of a shul or beis medrash]. Does he need to be consistent about where he davens within the room?", 12, 10
+KSA012010261203958, "[man2] usually sits at [a location in the room at shul where someone can daven]. If he sits [a distance within shul from one foot to eight feet] to the [left, right, front, or back] of [someone's spot at shul], is that still considered him being in his spot?", 12, 10
+KSA012010261203959, "When [man] is looking for a spot to daven in [name of a shul], what part of the room is ideal?", 12, 10
+KSA012010261203960, "[man4] likes to [verb, do a transgression]. Can [man] stand near [man4] when [man] davens at shul?", 12, 10
+KSA012010261203961, "[man] davens [one of the daily tefillos] at [man2]'s house while [man2] is in the other room. This happens often. Should [man] select a consistent spot in the room to daven when he's at [man2]'s house?", 12, 10
+KSA012010261203962, "[man] sometimes davens in [man2]'s house when nobody else is home. Does [man] need to choose a consistent spot in the room to daven at [man2]'s house?", 12, 10
+KSA012011261203963, "[man] plans to daven [one of the tefillos] at [name of a shul]. How will [man] travel from [a place from where a person travels on foot to shul] into shul?", 12, 11
+KSA012011261203964, "[man2] is going from [a place a person travels from on foot to the beis medrash] to the beis medrash at [name of a beis medrash] to [learn something or daven something]. [man2] is travelling on foot. How will [man2] use his body to get to [name of a beis medrash]?", 12, 11
+KSA012011261203965, "[person] is going on foot to [do something that is a mitzvah]. [person] needs to travel [a distance that a person travels on foot] away to the [kind of building where someone can do the mitzvah] to do so. How will [person] travel to the [kind of building where someone can do the mitzvah]?", 12, 11
+KSA012011261203966, "On Shabbos, [person] is [doing a mitzvah that one does on Shabbos] at [the place where the mitzvah is done]. How fast will [person] travel to [the place where the mitzvah is done] to start [doing a mitzvah that one does on Shabbos]?", 12, 11
+KSA012011261203967, "[man] is in shul and needs to go up to [do a mitzvah that a man goes up to do in shul]. Can he run from his seat up to [do a mitzvah that a man goes up to do in shul]?", 12, 11
+KSA012011261203968, "[man] is in a beis medrash and needs to [do an action needed for a mitzvah in a beis medrash]. Can he run to go [do an action needed for a mitzvah in a beis medrash]?", 12, 11
+KSA012011261203969, "[person] walks from [a place from where a person travels on foot to a beis medrash or shul] to [the name of a beis medrash or shul]. When he gets to [the name of a beis medrash or shul], can they quickly proceed inside and enter?", 12, 11
+KSA012011261203970, "[person] walks into [name of a shul]. What do  they say when they walk inside the shul?", 12, 11
+KSA012011261203971, "[person] walks into [name of a shul]. After saying the pasuk וַאֲנִי בְּרֹב חַסְדְּךָ וְגוֹ', what feelings will [person] focus on?", 12, 11
+KSA012011261203972, "To get from his [type of dwelling] in [name of town] to [name of shul] for shacharis, [man] has to travel for about [number from one to fifteen] minutes. During this time, he stays within an area that is owned by Jews. Where will [man] put on his tallit and tefillin for shacharis?", 12, 11
+KSA012011261203973, "To get from his [kind of dwelling2] in [name of place] to [name of shul2] for Shacharit, [man2] has to pass through a [kind of area that a person walks thru on the way to shul] that belongs to [kind of non-Jew]s. Where will [man2] put on his tallit and tefillin?", 12, 11
+KSA012011261203974, "[man] lives in [a neighborhood owned by Jews]. To get from his house to [name of shul] where he davens, he has to cross a [kind of dirty spot that a person walks through]. Where will he put on his tallit and tefillin?", 12, 11
+KSA012012261203975, "Because [a reason that a man cannot travel to daven with a minyan], [man3] cannot go to shul for [one of the tefillos]. What will he do to daven with a minyan?", 12, 12
+KSA012012261203976, "[man] is in the [kind of place or building] and is unable to daven with a minyan. What time will he daven [one of the daily tefillos]?", 12, 12
+KSA012012261203977, "[man2] lives in [a town], where there is no minyan. What time should [man2] daven [one of the tefillos]?", 12, 12
+KSA012012261203978, "[man] isn't going to daven shacharit with a minyan, because [a reason that a man isn't going to daven shacharis with a minyan]. The nearest minyan davens shacharit at [a time in the morning for shacharis]. Before then, [man] needs to learn [an area of Torah study], because otherweise he will not have time to learn before he has to go [do something a man has to do during the day]. When will [man] daven shacharit?", 12, 12
+KSA012012261203979, "[man3] isn't going to daven shacharit with a minyan, because [a reason that a man isn't going to daven shacharis with a minyan2]. [man3] needs to [do a chore or business activity] as soon as possible this morning. The nearest minyan doesn't daven shacharit until [time in the morning for shacharis2]. When will [man3] daven shacharit?", 12, 12
+KSA012013261203980, "[man4] doesn't have energy to go to shacharit at [name of shul] and wait until after davening to eat [kind of breakfast food]. Will he eat [kind of breakfast food] before going to shul? What will he do?", 12, 13
+KSA012013261203981, "[man] is at home in his [kind of home dwelling]. The community shul, [name of shul], davens [one of the tefillos] in [amount of time from twenty minutes to five hours]. Can [man] daven [one of the tefillos] sooner so that he can [do an important administrative task]?", 12, 13
+KSA012013261203982, "It's a normal [day of the week] and everyone is davening [one of the tefillos2] at [name of shul] in [name of town]. [man2] is at the shul davening with everyone. The davening is going at a normal pace, but [man2] wants to finish davening as soon as he can, even if it means finishing davening before the congregation, because [a reason a man wants to finish davening ahead of the tzibur]. Can [man2] start the shemoneh esreh ahead of everyone else so that he can finish and leave sooner?", 12, 13
+KSA012013261203983, "On [day of the week2], [name of a shul2] in [name of place2] is going to daven shacharit at [time in the morning for shacharit]. [man] gets to shul [amount of time from ten to eighty minutes] earlier to learn, but he realizes he's not in the mood to wait until later to daven shacharit. Can he go ahead and daven all of shacharit now on his own so that he can leave ahead of the main service?", 12, 13
+KSA012013261203984, "[man] gets to shul for [one of the tefillos] at [name of a shul]. The congregation is delayed in starting the shemoneh esreh because they are waiting for a minyan for a long time. [man] has to [do an important activity] today and doesn't want to wait with the congregation to start shemoneh esreh. What will he do?", 12, 13
+KSA012013261203985, "[man2] is sick with [a sickness] and although he came to shul, he cannot wait to daven shacharit with the rest of the minyan. Can he go ahead and finish davening shacharit on his own at shul, before the rest of the minyan starts Shemoneh Esreh?", 12, 13
+KSA012013261203986, "At [name of a shul], shemone esreh of shacharit on [day of the week] starts at [time of day for shacharit]. However, [man] needs to finish davening a bit earlier because he has a [kind of pressing time-bound obligation that takes precedence over davening with a minyan]. Can he come to shul and start davening shemoneh esreh of shacharit about [amount of time up to three hours] before the congregation?", 12, 13
+KSA012013261203987, "[man] has a heter to daven at [name of shul] before the shacharit minyan starts shemoneh esreh, because [reason a man has a heter to daven shacharit at shul ahead of the congregation]. If he's already in [name of shul], will he stay there and daven shemoneh esreh, or will he leave and go home or outside to the hallway to daven shemoneh esreh?", 12, 13
+KSA012014261203988, "In the main sanctuary of [name of shul], the second minyan for [one of the tefillos] starts every day right after the first minyan ends. [man] went to the first minyan and is still there when [man2] goes up to be the shaliach tzibur for the second minyan. [man3] was the shaliach tzibur of the first minyan, and stood at the amud in front of the room. Can [man2] stand at the amud in front of the room for the second minyan, in the same place as [man3] stood for the first minyan?", 12, 14
+KSA012014261203989, "At [name of shul3], there are two minyanim for [one of the tefillos where there's a torah reading]. At the first minyan, the community took out a sefer Torah and read the Torah reading from the sefer Torah. At the second minyan, will the community take out the sefer Torah to read the Torah reading?", 12, 14
+KSA012014261203990, "At [name of shul4], there are two minyanim for [one of the tefillos]. In this locale, it's customary for the shaliach tzibur of both minyanim to stand in the same place. For the first minyan, [man] the shaliach tzibur stood [a spot in a shul where the shaliach tzibur can stand]. For the second minyan, can [man2] the shaliach tzibur also stand [a spot in a shul where the shaliach tzibur can stand]?", 12, 14
+KSA012014261203991, "At [name of shul4], there are two minyanim for [one of the tefillos where there's a torah reading], one after the other in the same room. In this locale, it's customary for both minyanim to take out the sefer Torah to read the Torah reading for [one of the tefillos where there's a torah reading]. Can both minyanim take out the sefer Torah to read the Torah reading?", 12, 14
+KSA012015261203992, "There are a number of Jews in [name of city], and most of them want to build a shul. [person1] is not interested in helping build the shul. Can the other Jews force [person1] to help build the shul?", 12, 15
+KSA012015261203993, "[man1], [man2], and [man3] live in [place]. [man1] and [man2] want to build a beis medrash because [a reason that people want to build a beit medrash], but [man3] is not interested. Can [man1] and [man2] force [man3] to help build the beis medrash?", 12, 15
+KSA012015261203994, "[guy1], [guy2], and [guy3] live in [province or state]. [guy1] and [guy3] think that the community needs to buy a [name of a sefer1] and a [name of a sefer2]. [guy2] is not interested in buying them. Can [guy1] and [guy3] force [guy2] to buy the books?", 12, 15
+KSA012015261203995, "In [place], ten men do not always show up for [one of the three daily tefillos] on [day of the week]. Can the community establish that every time a man doesn't come to minyan, the community leaders can fine him [an amount of money] if he doesn't have a good enough excuse?", 12, 15
+KSA012015261203996, "The shul in [town] doesn't always get a minyan on [day of the week] for [one of the three daily tefillos]. [man1] and [man2] usually learn in the beis medrash on [day of the week] at the same time as [one of the three daily tefillos] instead of coming to minyan. Can the shul leaders impose a fine of [an amount of money] on [man1] and [man2] every time they choose to learn Torah instead of coming to the minyan?", 12, 15
+KSA013001261203997, "Can [person] tell [person2] about [a topic of idle conversation] in the beis medrash?", 13, 1
+KSA013001261203998, "Can [person2] ask [person] about [a topic of idle conversation2] in the beis medrash?", 13, 1
+KSA013001261203999, "Can [person] and [person2] speak about [a topic of idle conversation3] inside [name of shul]?", 13, 1
+KSA013001261203000, "Can [person] sit in the beis medrash and make calculations regarding [a non-mitzvah endeavor that requires plans or calculations]?", 13, 1
+KSA013001261203001, "Can [person] stand in the shul and make plans for [a non-mitzvah endeavor that requires plans or calculations2]?", 13, 1
+KSA013001261203002, "Can [person] sit in shul and make calculations for [a mitzvah that requires calculations or plans]?", 13, 1
+KSA013001261203003, "Can [person] stand in the beis medrash and plan for [a mitzvah that requires calculations or plans2]?", 13, 1
+KSA013001261203004, "[person2] is helps run [a tzedakah organization]. Can they sit in [beis medrash or shul] and make calculations for its [an aspect of a tzedakah organization's operations that requires calculations]?", 13, 1
+KSA013001261203005, "Can [person] [do something that causes pollution] in the [beis medrash or shul]?", 13, 1
+KSA013001261203006, "Can [person2] [do something that would make a shul or beis medrash not as nice for people who use it] in the [beis medrash or shul]?", 13, 1
+KSA013001261203007, "Can [man2] leave [something that a person could leave in the middle of a beis medrash that wouldn't be nice, like sefarim that need to be put away] in the middle of the beis medrash when he leaves on [time of the week] after learning?", 13, 1
+KSA013001261203008, "Can [man] [do a disruptive activity that isn't nice for other people for someone to do in shul] in the shul while he's waiting for [one of the tefillos] to start?", 13, 1
+KSA013001261203009, "Can [man] [do a disruptive activity that isn't nice for other people for someone to do in shul2] in the shul?", 13, 1
+KSA013001261203010, "Can [man] [do an activity that gets makes the floor not as nice] in the [shul or beis mederash]?", 13, 1
+KSA013001261203011, "[man2] is setting up a [shul or beis medrash]. What kind of lighting will he design for the [shul or beis medrash]?", 13, 1
+KSA013001261203012, "[person1] goes to shul with his small child [person]. Can [person1] kiss [person] in the shul?", 13, 1
+KSA013001261203013, "[man2] goes to shul and sees his friend [man3]. Can he [do something that shows affection to a person] to [man3]?", 13, 1
+KSA013002261203014, "[person] has mud on their shoes from walking outside. When they approach the shul, can they come inside?", 13, 2
+KSA013002261203015, "[person2] has [something that is dirty to have on a person] on their [body part]. Will they enter shul with the [something that is dirty to have on a person] on their [body part]?", 13, 2
+KSA013002261203016, "[person] has [a kind of dirt that can get on clothes] on their [an outer-garment]. Will they walk into shul with the [a kind of dirt that can get on clothes] on their [an outer-garment]?", 13, 2
+KSA013002261203017, "Can [person] spit on the floor of the shul?", 13, 2
+KSA013003261203018, "It's a hot [time of year that it's sunny] day and [person] wants to get out of the sun. Can they come into the [shul or beis medrash1] to get out of the sun?", 13, 3
+KSA013003261203019, "It's a rainy day. Can [person] come into the [shul or beis medrash] to get dry?", 13, 3
+KSA013003261203020, "It's uncomfortable to be outside because of the [uncomfortable weather condition]. Can [person2] come into the shul to get out of the [uncomfortable weather condition]?", 13, 3
+KSA013003261203021, "[person] needs to call [person2] from inside the [shul or beit midrash]. Can they go inside and call [porson2] out?", 13, 3
+KSA013003261203022, "[person2] needs to call [person3] from inside the [shul or beit midrash]. Can they go into the [shul or beit midrash], call out [person3], and then sit and learn for a minute?", 13, 3
+KSA013003261203023, "[person] needs to call out [person3] from inside the [shul or beit midrash2]. Can [person] go into the [shul or beit midrash2], sit for a minute, and then call out [person3]?", 13, 3
+KSA013003261203024, "[person] needs to call out [person2] from inside the [shul or beit midrash]. What will [person] do?", 13, 3
+KSA013004261203025, "[person] is in [a shul or beit midrash]. Can they eat [a food] in [a shul or beit midrash]?", 13, 4
+KSA013004261203026, "[person2] is sitting in [a shul or beit midrash2]. Can they drink [a drink]?", 13, 4
+KSA013004261203027, "[person] is learning in [a shul or beit midrash] on [a day of the week and time of day when someone is likely to nap]. They start getting very tired. Can they take a nap in [a shul or beit midrash]?", 13, 4
+KSA013004261203028, "Can [person] stay at shul on [a night that it's a person sleeps in shul for a mitzvah] and sleep inside the main room of the shul where people daven?", 13, 4
+KSA013004261203029, "[man2] is sleeping on [something in a shul that a man could sleep on] inside [a shul] on [day of the week]. Where in the shul will he look for a spot to sleep?", 13, 4
+KSA013004261203030, "Can [a group of people] have [a seuda for a mitzvah that involves drunkenness] inside [a shul or beit midrash]?", 13, 4
+KSA013004261203031, "Can [a group of people2] have [a seuda for a mitzvah that involves frivolity] inside [a shul or beit midrash]?", 13, 4
+KSA013004261203032, "Can [a shul or beit midrash] have [an occasion that people eat for a mitzvah without drunkenness or frivolity] inside the main room?", 13, 4
+KSA013004261203033, "[man] regularly learns [an area of Torah study] in [a shul or beit midrash]. Can he eat [a food] in [a shul or beit midrash] in between learning?", 13, 4
+KSA013004261203034, "[man2] regularly learns [an area of Torah study] in [a shul or beit midrash]. Can he sleep in [a shul or beit midrash] after he finishes learning?", 13, 4
+KSA013005261203035, "[person] is organizing the building of a new shul for [a place]. How will [person] figure out what the shul should be like and how to make it so?", 13, 5
+KSA014001261203036, "Is [a part of davening before Hodu in shacharit] part of pesukei dezimrah?", 14, 1
+KSA014001261203037, "Is [part of davening from Hodu until the pesukim after Shiras Hayam] part of pesukei dezimrah?", 14, 1
+KSA014001261203038, "Is [part of davening from yishtabach and onward at shacharit] part of pesueki dezimrah?", 14, 1
+KSA014001261203039, "[person] is at shul for shacharit on [day of the week]. What beracha do they say before pesukei dezimrah?", 14, 1
+KSA014001261203040, "[person] is at shul for shacharit on [day of the week]. What beracha do they say after pesukei dezimrah?", 14, 1
+KSA014001261203041, "When [person] is about to say [a passage of pesukei dezimrah] during pesukei dezimrah, [person2] asks [person] about [a topic of inquiry likely to come up at shul]. What can [person] say back to [person2]?", 14, 1
+KSA014001261203042, "While [person] is up to [part of shacharit from baruch sheamar thru the end of the shemoneh esreh], [person2] asks [person] about [a topic of inquiry likely to come up at shul]. Can [person] speak in lashon hakodesh to answer [person2]?", 14, 1
+KSA014001261203043, "[person] had [something that a person wants to tell over] and wants to tell [person2]. However, it's now [a time that a person is forbidden to interrupt with speaking]. Can [person] tell [person2] about [something that a person wants to tell over] if [person] speaks in lashon hakodesh?", 14, 1
+KSA014001261203044, "While [man] is up to [part of pesukei dezimrah] during pesukei dezimrah, he's able to say [an example of a permitted interruption during pesukei dezimrah for a mitzvah]. If [man\ was in the middle of [part of the Shema and its berachos], would he be able to say [an example of a permitted interruption during pesukei dezimrah for a mitzvah]?", 14, 1
+KSA014001261203045, "[person] is reciting [part of pseukei dezimrah] as part of pesukei dezimrah. Can they answer amen when they hear [person2] make [a beracha]?", 14, 1
+KSA014001261203046, "[person] is in the middle of reciting [baruch sheamar or yishtabach] in [a place that one davens shacharit] on [day of the week] morning. Can they interrupt to answer amen when they hear [person2] make [a beracha]?", 14, 1
+KSA014001261203047, "[person] is pretty far behind the congregation during shacharit. If the congregation starts saying shema while [person] is saying [baruch sheamar or yishtabach], will they keep saying [baruch sheamar or yishtabach] and not interrupt while the congregation says shema?", 14, 1
+KSA014001261203048, "[person] is saying [part of pesukei dezimra] when the tzibur starts saying shema. Can [person] keep saying [part of pesukei dezimra] while the congregation starts saying Shema?", 14, 1
+KSA014001261203049, "[person] is saying [baruch sheamar or yishtabach2] when the congregation answers [a response to kaddish, kedusha, or barchu] to the chazzan. Will [person] interrupt [baruch sheamar or yishtabach2] to answer [a response to kaddish, kedusha, or barchu] with the tzibur?", 14, 1
+KSA014001261203050, "[person] is saying [a passage in pesukei dezimra] in pesukei dezimrah when the tzibur answers [a response to kaddish, kedusha, or barchu2]. Will [person] interrupt saying [a passage in pesukei dezimra] to answer [a response to kaddish, kedusha, or barchu2]?", 14, 1
+KSA014001261203051, "As [person] finishes saying [a paragraph of pesukei dezimra], the congregation is getting ready to answer [something that a person interrupts pesukei dezimra to say the response to]. This means that [person] will have to answer [something that a person interrupts pesukei dezimra to say the response to] with them and interrupt pesukei dezimrah. Will [person] start saying the next paragraph of pesukei dezimrah before the congregation gets to [something that a person interrupts pesukei dezimra to say the response to]?", 14, 1
+KSA014001261203052, "[person] is in the middle of [a passage of pesukei dezimra] and the tzibur is about to answer [a response that is a mitzvah to say during pesukei dezimra]. Will [person] wait to start saying the next pasuk of [a passage of pesukei dezimra] until after answering [a response that is a mitzvah to say during pesukei dezimra]?", 14, 1
+KSA014001261203053, "[person] is saying [a passage of pesukei dezimra] when the chazzan makes [a beracha in shemoneh esreh] in shemoneh esreh. Will [person] answer "baruch hu uvaruch shemo" with the tzibur?", 14, 1
+KSA014001261203054, "[person] is saying [a paragraph of pesukei dezimra] when the chazzan starts the melody for barchu. Will [person] say the passage "yitbarach veyishtabach" with the congregation during the chazzan's melody for barchu?", 14, 1
+KSA014001261203055, "[person] [urinates or defecates] [a point in shacharit between baruch sheamar and the shemoneh esreh]. When will [person] say asher yatzar?", 14, 1
+KSA014002261203056, "What does [man] do with his tzitzit when he says baruch sheamar?", 14, 2
+KSA014002261203057, "When [man] says [a paragraph of pesukei dezimra], will he speak at a normal, comfortable speaking pace for himself, or will he push himself to go quickly to keep up with the congregation?", 14, 2
+KSA014002261203058, "[man] is saying [a pasuk in pesukei dezimra] in pesukei dezimrah. How much attention will he pay to each individual word?", 14, 2
+KSA014002261203059, "[person] is saying [part of pesukei dezimra] in pesukei dezimrah. How much will they understand the meaning of the words?", 14, 2
+KSA014002261203060, "[person] says the pasuk פּוֹתֵחַ אֶת-יָדֶךָ in pesukei dezimrah. How much will they be aware of the meaning of the words?", 14, 2
+KSA014002261203061, "[man] says the pasuk פּוֹתֵחַ אֶת-יָדֶךָ in pesukei dezimrah. What will he have in mind while he says this pasuk beyond the meaning of the words?", 14, 2
+KSA014002261203062, "[man] said the pasuk פּוֹתֵחַ אֶת-יָדֶךָ in pesukei dezimrah. He was unaware of the meaning of the words while he said the pasuk. What will he do?", 14, 2
+KSA014002261203063, "[person] is saying pesukei dezimrah and gets to the word אֱלִילִים. What do they do next?", 14, 2
+KSA014003261203064, "[person] is saying [part of pesukei dezimra] in pesukei dezimrah. Their [body part that is normally covered] is itchy. Will they touch their [body part that is normally covered]?", 14, 3
+KSA014003261203065, "[man] is saying [part of pesukei dezimra] in pesukei dezimrah. The top of his head is itchy. Will he touch the top of his head?", 14, 3
+KSA014003261203066, "[person] is saying [a passage of shacharis from pesukei dezimra until the end of shemone esreh] in shacharis. Can they touch the opening of their ear?", 14, 3
+KSA014003261203067, "[person] is up to [part of shacharis from pesukei dezimra until the end of shemone esreh]. Can they use their hand to rub the inside of their nostril?", 14, 3
+KSA014003261203068, "[person] is saying [a pasuk from pesukei dezimra until the end of the shemone esreh]. Can they touch earwax in the opening of their ear with a tissue?", 14, 3
+KSA014003261203069, "[person] is saying [something that a person says from pesukei dezimra thru the shemone esreh]. Can they blow their nose with a napkin?", 14, 3
+KSA014003261203070, "[person] was saying [a part of shacharis that a person says between baruch sheamar and the end of shemoneh esreh] and touched mucus in their nose. What will they do?", 14, 3
+KSA014003261203071, "[person] was saying [a part of shacharis that a person says between baruch sheamar and the end of shemoneh esreh2] and touched earwax in their ear. What will they do?", 14, 3
+KSA014003261203072, "[person] is saying the paragraph [a paragraph of shemone esreh] in the shemoneh esreh and touches their ear with their finger and touches earwax. They are standing near a [water source]. What will they do?", 14, 3
+KSA014003261203073, "[person] is saying the paragraph [a paragraph of shemone esreh2] in the shemoneh esreh and touches their nose with their hand and touches mucus. They are standing near a [water source2]. What will they do?", 14, 3
+KSA014003261203074, "[person] is davening [part of shemoneh esreh] and touches [nose mucus or earwax] with their hand. As typically is the case for people davening, they do not have a source of water nearby. What will they do?", 14, 3
+KSA014004261203075, "[man] is about to say the paragraph mizmor letodah in pesukei dezimrah. Will he sit or stand?", 14, 4
+KSA014004261203076, "[man] is about to say the paragraph mizmor letodah in pesukei dezimrah. What feeling will he express?", 14, 4
+KSA014004261203077, "During pesukei dezimrah, [person] recounts David blessing Hashem. Will they sit or stand when they say this portion?", 14, 4
+KSA014004261203078, "During pesukei dezimrah, [person] recounts David blessing Hashem. When will they stand up for this portion and when can they sit back down?", 14, 4
+KSA014004261203079, "During pesukei dezimrah, will [person] sit or stand when they say Shiras Hayam?", 14, 4
+KSA014004261203080, "When [person] says Shiras Hayam at the end of pesukei dezimrah, will they be mindful of the meaning of it?", 14, 4
+KSA014004261203081, "When [person] says Shiras Hayam at the end of pesukei dezimrah, what feeling will they express?", 14, 4
+KSA014004261203082, "When [person] says the beracha yishtabach after pesukei dezimrah, will they sit or stand?", 14, 4
+KSA014005261203083, "On Shabbos, does [person] say mizmor letodah in pesukei dezimrah?", 14, 5
+KSA014005261203084, "On [a yom tov], does [person] say mizmor letodah in pesukei dezimrah?", 14, 5
+KSA014005261203085, "On [shabbos or yom tov], can [man] bring [a neder or nedavah korban]?", 14, 5
+KSA014005261203086, "On [one of the days of chol hamoed pesach], will [man] say mizmor letodah in pesukei dezimrah?", 14, 5
+KSA014005261203087, "On [one of the days of chol hamoed pesach], can [man] bring a korban todah?", 14, 5
+KSA014005261203088, "When [man] brings a korban todah on [day of the week], how much chametz will [man] bring with the korban todah?", 14, 5
+KSA014005261203089, "On erev pesach, will [man] say mizmor letodah in pesukei dezimrah?", 14, 5
+KSA014005261203090, "On erev pesach, can [man] bring a korban todah?", 14, 5
+KSA014005261203091, "Although it's forbidden to do so, [man] brought a korban todah on erev pesach but didn't finish eating the chametz loaves before the time it's forbidden to have chametz. What will [man] do with the remaining chametz loaves?", 14, 5
+KSA014005261203092, "On the day before yom kippur, will [man] say mizmor letodah in pesukei dezimrah?", 14, 5
+KSA014005261203093, "On the day before yom kippur, can [man] bring a korban todah?", 14, 5
+KSA014005261203094, "On [a date in the Jewish calendar], can [man] bring a korban todah?", 14, 5
+KSA014006261203095, "[man] is late coming to shul for shacharit. If he davens the normal order of shacharit, he will miss davening shemoneh esreh at the same time as the tzibur. What will he do?", 14, 6
+KSA014006261203096, "[man] comes late to shacharit. If he doesn't skip anything in shacharit, he will miss davening shemoneh esreh with the tzibur. Can he skip al netilas yadayim?", 14, 6
+KSA014006261203097, "[man] comes late to shacharit. If he doesn't skip anything in shacharit, he will miss davening shemoneh esreh with the tzibur. Can he skip birchos hatorah?", 14, 6
+KSA014006261203098, "[man] comes late to shacharit. If he doesn't skip anything in shacharit, he will miss davening shemoneh esreh with the tzibur. Can he skip birkas elokai neshamah?", 14, 6
+KSA014006261203099, "[man] is davening shacharit with a minyan at [a place that a minyan could happen for shacharit]. However, because [a reason that a man is not caught up with the tsibur during shacharit], [man] realizes that he will miss davening shemoneh esreh with the tsibur unless he skips kriyat shema with its berachas first. What will he do?", 14, 6
+KSA014006261203100, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. Although it's improper to do so, if they skipped [one of the berachas of keriyas shema], can they say it after shacharit?", 14, 6
+KSA014006261203101, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped [baruch sheamar or yishtabach], can they say it after shacharit?", 14, 6
+KSA014006261203102, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped birchot hatorah, can they say it after shacharit?", 14, 6
+KSA014006261203103, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped asher yatzar, can they say it after shacharit?", 14, 6
+KSA014006261203104, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped elokai neshamah, can they say it after shacharit?", 14, 6
+KSA014006261203105, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped the beracha al netilas yadayim, can they say it after shacharit?", 14, 6
+KSA014006261203106, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped the beracha [one of the fifteen birchos hashachar], can they say it after shacharit?", 14, 6
+KSA014006261203107, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped the beracha mekadesh es shimcha barabim, can they say it after shacharit?", 14, 6
+KSA014006261203108, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped [a passage of pesukei dezimra], can they say it after shacharit?", 14, 6
+KSA014007261203109, "[man] has limited time before the shemoneh esreh, because [a reason that a person doesnt have much time available after arriving at shul before the shemoneh esreh starts]. They can either skip all of pesukei dezimra or miss tefillah betzibur. What will they do?", 14, 7
+KSA014007261203110, "Is it better for [man] to skip putting on tallis and tefillin and daven tefillah betsibur, or to put on his tallis and tefillin and miss tefillah betzibur?", 14, 7
+KSA014007261203111, "If [man] has to choose, will he say birchos hatorah before davening or daven shemoneh esreh with the tsibur?", 14, 7
+KSA014007261203112, "If [man] has to choose, should they say birkat al netilat yadayim before davening or daven shemoneh esreh with the tsibur?", 14, 7
+KSA014007261203113, "If [man] has to choose, should they say the beracha elokai neshama before davening or daven shemoneh esreh with the tsibur?", 14, 7
+KSA014007261203114, "If [man] has to choose, should he say [a passage from korbanot in the morning] before davening or daven shemoneh esreh with the tsibur?", 14, 7
+KSA014007261203115, "If [man] has to choose, should he say [one of birchot hashachar] before davening or daven shemoneh esreh with the tsibur?", 14, 7
+KSA014007261203116, "[man] doesn't have time to say all of pesukei dezimra and still daven tefillah betzibur. He has time to say baruch sheamar, tehilim 145, and yishtabach, and then continue with shacharit according to the seder. What will he do?", 14, 7
+KSA014007261203117, "[man] wants to daven shemoneh esreh with the tsibur, but he doesn't have time to say all of shacharit according to seder and still do so. If he says birchos hashachar, baruch sheamar, tehilim 145, yishtabach, and then the rest of shacharit according to the seder, then he will be able to daven tefilah betsibur and still have some time left over beforehand. If so, what else will he say in pesukei dezimrah? ", 14, 7
+KSA014007261203118, "On [day], [person] gets to shacharit planning to daven shemoneh esreh with the tsibur. They have time to say birchos hashachar, baruch sheamar, tehilim 145 and 150, yishtabach, and then continue until tefilah betsibur. In fact, they have time to say one more part of pesukei dezimra than just tehilim 145 and 150. What passage should [person] say if they believe they has time for more of pesukei dezimra?", 14, 7
+KSA014007261203119, "To make it for tefilah betsibur, [man] will have to skip part of pesukei dezimra. If he skips all of pesukei dezimra except tehilim 145, 148, and 150, he will still have time left over that he could have said more of pesukei dezimra. What else should he say from pesukei dezimra if he has time for a bit more than just tehilim 145, 148, and 150?", 14, 7
+KSA014007261203120, "[man] plans to daven shemoneh esreh with the tzibur, and he has time to say birchos hashachar and much of pesuki dezimra. If he says all of tehilim 145 to 150 in pesukei dezimra, he will still have more time left. What else will he say from pesukei dezimra?", 14, 7
+KSA014007261203121, "[person] can daven shemoneh esreh with the tsibur if they skip part of pesukei dezimra. They have time for tehilim 145 to 150 and Vayeverach David. If they still have extra time for one more passage, what else should they say in pesukei dezimra?", 14, 7
+KSA014007261203122, "On [a shabbos or yom tov], [person] aims to daven shemoneh esreh with the tsibur. To do so, they will have to skip parts of pesukei dezimra beforehand. Which of the tehilim added on Shabbos and Yom Tov to pesukei dezimra should they try to say even if it means skipping parts of the pesukei dezimra that are said every weekday?", 14, 7
+KSA014007261203123, "On Shabbos, [person] doesn't have time to say most of the tehilim added to pesukei dezimrah on Shabbos and yom tov. Which tehilim take top priority?", 14, 7
+KSA014007261203124, "On Yom Kippur, [person] doesn't have time to say most of the tehilim added to pesukei dezimrah on Shabbos and yom tov. Which tehilim take top priority?", 14, 7
+KSA014007261203125, "On [a yom tov], [person] doesn't have time to say more than one or two of the tehilim added to pesukei dezimra on Shabbos and Yom Tov. Will they prioritize saying Hallel HaGadol and Mizmor Shir LeYom HaShabbat?", 14, 7
+KSA014007261203126, "Because [a reason that a person skips part of pesukei dezimra before davening], [man] didn't say [a passage of pesukei dezimra] during pesukei dezimra. Will he say [a passage of pesukei dezimra] after davening?", 14, 7`;
 
 
 
