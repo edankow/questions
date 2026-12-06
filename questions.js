@@ -790,7 +790,7 @@ KSA010021261101788, "After shacharit, [man3] puts his tefillin away in a tefilli
 KSA010021261101789, "When [man]'s tallit and tefillin are put away in their respective bags, does [man]'s tefillin bag go inside his tallit bag?", 10, 21
 KSA010021261101790, "When [man]'s tallit and tefillin bag are put away inside his tallit bag, which of them goes on top?", 10, 21
 KSA010022261101791, "[man] gets to shacharit and realizes he doesn't have tefillin because [a reason a man doesnt have tefillin when he gets to shul]. Should he join the congregation to daven shacharit without tefillin, or wait until after the congregation finishes to borrow someone else's tefillin?", 10, 22
-KSA010022261101792, "[man] doesn't have his tefillin, because he [a reason a man who is obligated to wear tefillin doesn't have tefillin]. If he isn't sure he'll be able to get tefillin until [a time in the early morning], should he go ahead now and do the mitzvah of saying shema without tefillin?", 10, 22
+KSA010022261101792, "[man] doesn't have his tefillin, because [a reason a man who is obligated to wear tefillin doesn't have tefillin]. If he isn't sure he'll be able to get tefillin until [a time in the early morning], should he go ahead now and do the mitzvah of saying shema without tefillin?", 10, 22
 KSA010022261101793, "[man2] doesn't have tefillin, because [a reason a man who is obligated to wear tefillin doesn't have them]. If he isn't sure he'll be able to borrow tefillin until [a time in the late morning], should he go ahead now and do the mitzvah of saying shema without tefillin?", 10, 22
 KSA010022261101794, "[man3] doesn't have tefillin because [a reason a man3 who needs to wear tefillin doesn't have tefillin]. If it's [a time in the morning], should he look for someone else he can borrow tefillin from, or just go ahead and daven shemoneh esreh?", 10, 22
 KSA010022261101795, "[man] said the shemoneh esreh of shacharit without wearing tefillin, because [a reason a man who needs to wear tefillin davened without tefillin]. If his situation changes later that day and tefillin are available, does he still need to put them on?", 10, 22
@@ -1124,53 +1124,53 @@ KSA014007261203122, "On [a shabbos or yom tov], [person] aims to daven shemoneh 
 KSA014007261203123, "On Shabbos, [person] doesn't have time to say most of the tehilim added to pesukei dezimrah on Shabbos and yom tov. Which tehilim take top priority?", 14, 7
 KSA014007261203124, "On Yom Kippur, [person] doesn't have time to say most of the tehilim added to pesukei dezimrah on Shabbos and yom tov. Which tehilim take top priority?", 14, 7
 KSA014007261203125, "On [a yom tov], [person] doesn't have time to say more than one or two of the tehilim added to pesukei dezimra on Shabbos and Yom Tov. Will they prioritize saying Hallel HaGadol and Mizmor Shir LeYom HaShabbat?", 14, 7
-KSA014007261203126, "Because [a reason that a person skips part of pesukei dezimra before davening], [man] didn't say [a passage of pesukei dezimra] during pesukei dezimra. Will he say [a passage of pesukei dezimra] after davening?", 14, 7`;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+KSA014007261203126, "Because [a reason that a person skips part of pesukei dezimra before davening], [man] didn't say [a passage of pesukei dezimra] during pesukei dezimra. Will he say [a passage of pesukei dezimra] after davening?", 14, 7
+KSA014007261206127, "During pesukei dezimrah on [shabbos or a yom tov], [man] isn't sure if he has time to say all of the tehilim added on Shabbos and Yom Tov. Which chapters of tehilim added on Shabbos and Yom Tov take priority?", 14, 7
+KSA014007261206128, "During pesukei dezimrah on [shabbos or yom kippur], [man] isn't sure if he has time to say all of the tehilim added on Shabbos and Yom Tov. Beside Hallel Hagadol and Mizmor Shir LeYom Hashabbat, which chapters of tehilim added on Shabbos and Yom Tov take priority?", 14, 7
+KSA014007261206129, "[person] skips baruch sheamar and yishtabach before davening shacharit. Can they say them after shacharit along with pesukei dezimra?", 14, 7
+KSA014007261206130, "[man] is at shul for shacharit and the tsibur is davening shemoneh esreh soon. Even if [man] skips all of pesukei dezimra, he still cannot daven shemoneh esreh with the tsibur. Will he skip pesukei dezimra to catch up partway to the tsibur, or will he daven shacharit without skipping ahead at all?", 14, 7
+KSA014007261206131, "[man] is at shul and the tzibur is davening shemoneh esreh soon. [man] can daven shemoneh esreh with the tzibur, but only if he skips all of pesukei dezimra and davens kriyat shema with its berachos more quickly than normal with less than normal kavanah. Will [man] do so, or will he daven shacharit in the normal order without skipping pesukei dezimra?", 14, 7
+KSA014008261206132, "[man] gets to shacharit and doesn't have tallit and tefillin. He expects tallit and tefillin to be brought to him later. Can he start davening pesukei dezimra now before the tallit and tefillin are available?", 14, 8
+KSA014008261206133, "[man] gets to shacharit and doesn't have tallit and tefillin. He starts pesukei dezimra, knowing the tallit and tefillin will arrive eventually. When should he stop davening and wait for the tallit and tefillin to arrive before proceeding to put them on and continue?", 14, 8
+KSA014008261206134, "[man] is at shul davening pesukei dezimra. He didn't put on his tallit and tefillin yet, and he plans to do so right after yishtabach. If he finishes pesukei dezimra normally, he won't have time to put on his tallit and tefillin, say Shema with its berachos, and daven shemoneh esreh with the tzibur. Will he finish pesukei dezimra normally, or will he skip parts of it?", 14, 8
+KSA015001261206135, "[man] is the shaliach tzibur today for [shul]. What will [man] say after yishtabach?", 15, 1
+KSA015001261206136, "[man] is davening at [shul]. There are [number at least ten] adult men present. Will the tzibur say kaddish at [an occasion where kaddish said]?", 15, 1
+KSA015001261206137, "[man] is davening at [shul]. There are only [number less than ten] adult men present. Will the tzibur say kaddish at [an occasion when kaddish is said]?", 15, 1
+KSA015001261206138, "[man] is davening at shul]. There are [number at least ten] adult men present. Will the tzibur say barchu at [a service where barchu is said]?", 15, 1
+KSA015001261206139, "[man] is davening at [shul]. There are [number less than ten] adult men present. Will the tzibur say barchu at [a service where barchu is said]?", 15, 1
+KSA015001261206140, "[person] is davening at [shul]. There are [number at least ten] adult men present. Will the tzibur say kedusha at [shacharit, musaf, or mincha]?", 15, 1
+KSA015001261206141, "[person] is davening at [shul] on [day of the week]. There are [number less than ten] adult men present. Will the tzibur say kedusha at [shacharit, musaf, or mincha2]?", 15, 1
+KSA015001261206142, "[person] is davening at [shul] on [day of the week]. There are [integer more than two] adult men present. Can the tzibur read from the Torah?", 15, 1
+KSA015001261206143, "[man] is the shaliach tzibur on [day of the week] at [shul] for Shacharit. When [man] and the rest of hte tzibur said yishtabach, there were not yet ten adult men present. After a tenth adult man arrives, can [man] and the tzibur immediately say chatzi kaddish?", 15, 1
+KSA015001261206144, "There are only [integer from two to nine] adult men present at [shul] when they finish saying [something that the tzibur says after which kaddish is said]. Immediately after, more men arrive and there are [number from ten to twenty] men. Will the shaliach tzibur say kaddish?", 15, 1
+KSA015001261206145, "[man] and [person] are davening at [shul] on [day]. There are not yet ten adult men when they finish Shiras Hayam. Will they go ahead and continue normally with yishtabach?", 15, 1
+KSA015001261206146, "Because there were only [integer less than ten] adult men, the people at [shul] stopped after Shiras Hayam and waited [number from two to twenty-five] minutes without saying yishtabach yet. How long can they wait to say yishtabach?", 15, 1
+KSA015001261206147, "[person] is at [shul] on [day] morning and there are only [integer from two to nine] adult men. After waiting for [number from three to twenty-nine] minutes, they say yishtabach and continue waiting for chatzi kaddish. Then more people arrive and there are now [number from ten to twenty-five] adult men. Will they go ahead and immediately say chatzi kaddish?", 15, 1
+KSA015002261206148, "[boy] completed [integer from three to twelve] years of his life. Is he a gadol?", 15, 2
+KSA015002261206149, "[boy2] completed [integer from thirteen to fifty] years of his life. Is he a gadol?", 15, 2
+KSA015002261206150, "[man] is [integer from thirteen to ninety] years old. How many pubic hairs does he have?", 15, 2
+KSA015002261206151, "[man] was born on [date] in [year]. At what moment can he become a gadol?", 15, 2
+KSA015002261206152, "[man] was born on the [ordinal number] day of adar during a year that was not a leap year. 13 year later it is a leap year. On what day of what month will [man] become a gadol?", 15, 2
+KSA015002261206153, "[man] was born on the [ordinal number] day of adar rishon during a leap year. 13 years later it is a leap year again. On what day of what month will [man] become a gadol?", 15, 2
+KSA015002261206154, "[man] was born on the [ordinal number] day of adar rishon during a leap year. 13 years later it is not a leap year. On what day of what month will [man] become a gadol?", 15, 2
+KSA015002261206155, "[man2] was born on the [ordinal number] day of adar sheni during a leap year. 13 years later it is not a leap year. On what day of what month will [man2] become an adult?", 15, 2
+KSA015002261206156, "During a leap year, [man] is born on the [ordinal number A)] day of Adar Rishon, and [man2] is born on the [ordinal number that is smaller than ordinal number A)] day of Adar Sheni. 13 years later, it isn't a leap year. Who becomes an adult first?", 15, 2
+KSA015003261206157, "[man] gets to [shul] and wants to know if there is a minyan. Can he count the people present the same way he'd count livestock, just by counting them?", 15, 3
+KSA015003261206158, "[man2] gets to [shul2] and wants to know if there is a minyan. How will [man2] count the adult men according to the minhag?", 15, 3
+KSA015003261206159, "[person] asks [person2] how many words are in the pasuk הוֹשִׁיעָה אֵת עַמֶךָ . What will [person2] say?", 15, 3
+KSA015004261206160, "Ten adult men are all in [a place where people can stand]. Do they count as a minyan?", 15, 4
+KSA015004261206161, "[man] is the shaliach tzibur for the minyan at [a place where a minyan takes place]. The minyan is going to [do something that needs a minyan]. When [man] leads the group to [do something that needs a minyan], can he be in the [a place where people can stand] while the rest of the minyan is in [a place where a minyan takes place]?", 15, 4
+KSA015004261206162, "There are [A) number from ten to twenty] adult men interested in davening mincha. [B) number less than A)] of the men are in the [kind of room]. The other [A) minus B)] men are in the [kind of room2]. Is there a minyan for [something that a minyan is wanted for]?", 15, 4
+KSA015004261206163, "[A) number from ten to twenty] adult men are gathered for [a tefilah service]. [B) a number less than A)] of them are in [one of the rooms in a shul], and the other [A) minus B)] are in [another one of the rooms in a shul]. The door is open between the two rooms. Do they combine to form a minyan?", 15, 4
+KSA015004261206164, "[A) a number less than ten] adult men are in the main room of the [shul]. Another [number no less than ten minus A), and no more than nine] adult men are in the atrium outside the main room of the shul. Do the adult men combine to form a minyan?", 15, 4
+KSA015004261206165, "Nine adult men are in the main room of [shul]. A tenth adult man is on the stoop of the doorway. The door is currently open, and he is effectively in the room; but if the door were closed, the spot where he stands would be outside the door. Does the tenth adult man combine with the other men to form a minyan at [shul]?", 15, 4
+KSA015004261206166, "[person] is in the [kind of spot], and he hears the minyan in [a spot where a minyan gathers] say [kaddish, kedusha, or barchu]. Can he answer to [kaddish, kedusha, or barchu]?", 15, 4
+KSA015004261206167, "[person2] is in [a kind of place], and he hears the minyan in the [kind of place where a minyan gathers] say [kaddish, kedusha, or barchu2]. There's a [kind of place where avodah zara happens] in between the [kind of place where a minyan gathers] and [person2]'s location. Can [person2] answer [kaddish, kedusha, or barchu2]?", 15, 4
+KSA015004261206168, "[person] is in a [kind of room] within the [kind of place], and he hears a minyan further down the [kind of place] saying [kedusha, barchu, or kaddish]. There are human feces about halfway between the minyan and the [kind of room]. Can [person] answer [kedusha, barchu, or kaddish]?", 15, 4
+KSA015005261206169, "[person] is at shul and [man] is saying kaddish. What will [person] do while [man] saying kaddish is speaking?", 15, 5
+KSA015005261206170, "[person] is at shul and someone is saying kaddish. What will [person] have in mind when they answer kaddish?", 15, 5
+KSA015005261206171, "[person] is at a minyan at [a place where a minyan occurs] and [man] is saying [a type of kaddish]. When [person] answers amen yehei shemei rabah, how well will they have in mind what they are saying?", 15, 5
+KSA015005261206172, "[person] has a decree against them that [a decree that a person could have against them in shamayim]. [person] answers amen yehei shemei rabah with all their energy and attention during [a type of kaddish]. Will it remain the case [a decree that a person could have against them in shamayim]?", 15, 5`;
 
 
 
