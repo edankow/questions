@@ -700,9 +700,19 @@ function renderQuestionScenario(question, values) {
 
 const sourceChapters = new Map();
 const sourceEditions = [
+    { language: 'hebrew', title: 'Torat Emet 357' },
     { language: 'hebrew', title: 'On Your Way', license: 'publicdomain' },
     { language: 'english', title: 'Kitzur Shulchan Aruch, trans. Rabbi Avrohom Davis, Metsudah Pub., 1996', license: 'ccby' }
 ];
+
+function acceptsSourceLicense(edition, license) {
+    const label = typeof license === 'string' ? license.trim() : '';
+    const normalized = label.toLowerCase().replace(/[^a-z]/g, '');
+    if (edition.license) return normalized === edition.license;
+    return normalized === 'publicdomain' ||
+        /^CC\s*-?\s*(?:0|BY(?:-NC)?(?:-SA)?)(?:\s+\d\.\d)?$/i.test(label) ||
+        /^https:\/\/creativecommons\.org\/(?:publicdomain\/(?:zero|mark)\/1\.0|licenses\/(?:by|by-sa|by-nc|by-nc-sa)\/\d\.\d)\/?$/i.test(label);
+}
 
 function loadSourceChapter(chapter) {
     if (!sourceChapters.has(chapter)) {
@@ -716,7 +726,7 @@ function loadSourceChapter(chapter) {
                 const { versions } = await response.json();
                 const editions = sourceEditions.map(edition => versions.find(version =>
                     version.versionTitle === edition.title &&
-                    version.license?.toLowerCase().replace(/[^a-z]/g, '') === edition.license &&
+                    acceptsSourceLicense(edition, version.license) &&
                     Array.isArray(version.text)
                 ));
                 if (!editions.some(Boolean)) throw new Error('No licensed edition available');
@@ -735,6 +745,18 @@ function sourceLanguageKey(profile) {
     return `ksa_source_languages:${profile}`;
 }
 
+function sourceParagraphs(editions, paragraph) {
+    const passages = new Map();
+    for (const [index, edition] of editions.entries()) {
+        const language = sourceEditions[index].language;
+        const text = edition?.text[paragraph - 1];
+        if (!passages.has(language) && typeof text === 'string' && text.trim()) {
+            passages.set(language, { text, edition });
+        }
+    }
+    return passages;
+}
+
 function renderSource(chapter, paragraph) {
     const source = document.getElementById('sourceCitation');
     const preferenceKey = sourceLanguageKey(currentProfile);
@@ -747,20 +769,22 @@ function renderSource(chapter, paragraph) {
                 <label><input type="checkbox" value="en"> English</label>
             </span></summary>
             <div class="source-passage" aria-live="polite"></div>
-            <small class="source-credit"><span class="translation-credit" hidden></span><a href="https://www.sefaria.org/Kitzur_Shulchan_Arukh.${chapter}.${paragraph}"
+            <small class="source-credit"><span class="edition-credit" data-language="he" hidden></span><span class="edition-credit" data-language="en" hidden></span><a href="https://www.sefaria.org/Kitzur_Shulchan_Arukh.${chapter}.${paragraph}"
                target="_blank" rel="noopener">View on Sefaria</a></small>
         </details>
     `;
     const details = source.firstElementChild;
     const passage = details.querySelector('.source-passage');
-    const credit = details.querySelector('.translation-credit');
+    const credits = details.querySelectorAll('.edition-credit');
     const languageInputs = Array.from(details.querySelectorAll('.source-languages input'));
     const updateLanguages = () => {
         for (const input of languageInputs) input.checked = languages.split(',').includes(input.value);
         for (const line of passage.querySelectorAll('p[lang]')) {
             line.hidden = !languages.split(',').includes(line.lang);
         }
-        credit.hidden = !languages.split(',').includes('en') || !credit.hasChildNodes();
+        for (const credit of credits) {
+            credit.hidden = !languages.split(',').includes(credit.dataset.language) || !credit.hasChildNodes();
+        }
     };
     for (const input of languageInputs) {
         input.addEventListener('change', () => {
@@ -802,17 +826,27 @@ function renderSource(chapter, paragraph) {
         try {
             const editions = await loadSourceChapter(chapter);
             passage.replaceChildren();
-            for (const [index, edition] of editions.entries()) {
-                const text = edition?.text[paragraph - 1];
-                if (typeof text !== 'string' || !text.trim()) continue;
+            for (const [language, { text, edition }] of sourceParagraphs(editions, paragraph)) {
+                const isHebrew = language === 'hebrew';
                 const line = document.createElement('p');
-                line.lang = index === 0 ? 'he' : 'en';
-                line.dir = index === 0 ? 'rtl' : 'ltr';
+                line.lang = isHebrew ? 'he' : 'en';
+                line.dir = isHebrew ? 'rtl' : 'ltr';
                 const parsed = new DOMParser().parseFromString(text, 'text/html');
                 parsed.body.querySelectorAll('sup.footnote-marker, i.footnote').forEach(note => note.remove());
                 line.textContent = parsed.body.textContent.trim();
                 passage.append(line);
-                if (index === 1) {
+                const credit = details.querySelector(`.edition-credit[data-language="${line.lang}"]`);
+                if (isHebrew) {
+                    credit.append(`${edition.versionTitle} via Sefaria (`);
+                    const license = document.createElement('a');
+                    const label = edition.license.trim();
+                    const versionedLabel = /^CC\s*-?\s*(BY(?:-NC)?(?:-SA)?)\s+(\d\.\d)$/i.exec(label);
+                    license.href = label.startsWith('https://creativecommons.org/') ? label :
+                        versionedLabel ? `https://creativecommons.org/licenses/${versionedLabel[1].toLowerCase()}/${versionedLabel[2]}/` :
+                        details.querySelector('.source-credit > a').href;
+                    license.textContent = label;
+                    credit.append(license, ') · ');
+                } else {
                     const license = document.createElement('a');
                     license.href = 'https://creativecommons.org/licenses/by/4.0/';
                     license.textContent = 'CC BY';
