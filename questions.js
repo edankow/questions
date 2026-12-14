@@ -887,7 +887,7 @@ KSA011022261101885, "[person2] and his/her family are moving out of their house 
 KSA011022261101886, "The [last name] family is moving out of their [kind of dwelling place] and leaving their mezuzos for the [last name2] family that is moving in next. What do the [last name2] family need to do in exchange for receiving the mezuzos of the [last name] family?", 11, 22
 KSA011023261101887, "[person] walks thru the entrance of his/her [kind of room that needs a mezuzah] on the way to [verb, do something important]. What does s/he notice when s/he passes thru the entrance?", 11, 23
 KSA011023261101888, "When [person2] notices the mezuzah scroll as s/he passes thru the entrance of his/her [kind of room that needs a mezuzah] to [verb, something done in that kind of room], what will s/he become aware of?", 11, 23
-KSA011023261101889, "When [person3] notices the mezuzah scroll in the entrance of his/her [kind of building that needs a mezuzah] as s/he passes thru to [verb, do a common activity done in that kind of building], how will s/he feel about her relationship to Hashem?", 11, 23
+KSA011023261101889, "When [person3] notices the mezuzah scroll in the entrance of his/her [kind of building that needs a mezuzah] as s/he passes thru to [verb, do a common activity done in that kind of building], how will s/he feel about his/her relationship to Hashem?", 11, 23
 KSA011023261101890, "[person2] is [adjective, a feeling that a person gets] and is on his/her way to [verb, an action that a person does due to this strong feeling]. S/he passes thru the entrance to his/her [place that requires a mezuzah on its entrance] and notices the mezuzah on the [place that requires a mezuzah on its entrance] [kind of entrance for the aforementioned kind of place]. How does this affect his/her level of mindfulness?", 11, 23
 KSA011023261101891, "[person3] is thinking about [a futile distraction in life]. S/he passes thru the entrance of his/her [kind of room that gets a mezuzah in a person's house] and notices the mezuzah. How will this affect his/her thoughts about the [a futile distraction in life]?", 11, 23
 KSA011023261101892, "[person2] is thinking about how s/he wants to achieve [an accomplishment that a person might value]. S/he passes thru the entrance of his/her [kind of room or dwelling that needs a mezuzah at the entrance] and notices the mezuzah. How does this affect his/her thinking about wanting the accomplishemnt of [an accomplishment that a person might value]?", 11, 23
@@ -1010,7 +1010,7 @@ KSA013001261203008, "Can [man] [do a disruptive activity that isn't nice for oth
 KSA013001261203009, "Can [man] [do a disruptive activity that isn't nice for other people for someone to do in shul2] in the shul?", 13, 1
 KSA013001261203010, "Can [man] [do an activity that gets makes the floor not as nice] in the [shul or beis mederash]?", 13, 1
 KSA013001261203011, "[man2] is setting up a [shul or beis medrash]. What kind of lighting will he design for the [shul or beis medrash]?", 13, 1
-KSA013001261203012, "[person1] goes to shul with his small child [person]. Can [person1] kiss [person] in the shul?", 13, 1
+KSA013001261203012, "[person1] goes to shul with their small child [person]. Can [person1] kiss [person] in the shul?", 13, 1
 KSA013001261203013, "[man2] goes to shul and sees his friend [man3]. Can he [do something that shows affection to a person] to [man3]?", 13, 1
 KSA013002261203014, "[person] has mud on their shoes from walking outside. When they approach the shul, can they come inside?", 13, 2
 KSA013002261203015, "[person2] has [something that is dirty to have on a person] on their [body part]. Will they enter shul with the [something that is dirty to have on a person] on their [body part]?", 13, 2
@@ -1042,7 +1042,7 @@ KSA014001261203040, "[person] is at shul for shacharit on [day of the week]. Wha
 KSA014001261203041, "When [person] is about to say [a passage of pesukei dezimrah] during pesukei dezimrah, [person2] asks [person] about [a topic of inquiry likely to come up at shul]. What can [person] say back to [person2]?", 14, 1
 KSA014001261203042, "While [person] is up to [part of shacharit from baruch sheamar thru the end of the shemoneh esreh], [person2] asks [person] about [a topic of inquiry likely to come up at shul]. Can [person] speak in lashon hakodesh to answer [person2]?", 14, 1
 KSA014001261203043, "[person] had [something that a person wants to tell over] and wants to tell [person2]. However, it's now [a time that a person is forbidden to interrupt with speaking]. Can [person] tell [person2] about [something that a person wants to tell over] if [person] speaks in lashon hakodesh?", 14, 1
-KSA014001261203044, "While [man] is up to [part of pesukei dezimrah] during pesukei dezimrah, he's able to say [an example of a permitted interruption during pesukei dezimrah for a mitzvah]. If [man\ was in the middle of [part of the Shema and its berachos], would he be able to say [an example of a permitted interruption during pesukei dezimrah for a mitzvah]?", 14, 1
+KSA014001261203044, "While [man] is up to [part of pesukei dezimrah] during pesukei dezimrah, he's able to say [an example of a permitted interruption during pesukei dezimrah for a mitzvah]. If [man] was in the middle of [part of the Shema and its berachos], would he be able to say [an example of a permitted interruption during pesukei dezimrah for a mitzvah]?", 14, 1
 KSA014001261203045, "[person] is reciting [part of pseukei dezimrah] as part of pesukei dezimrah. Can they answer amen when they hear [person2] make [a beracha]?", 14, 1
 KSA014001261203046, "[person] is in the middle of reciting [baruch sheamar or yishtabach] in [a place that one davens shacharit] on [day of the week] morning. Can they interrupt to answer amen when they hear [person2] make [a beracha]?", 14, 1
 KSA014001261203047, "[person] is pretty far behind the congregation during shacharit. If the congregation starts saying shema while [person] is saying [baruch sheamar or yishtabach], will they keep saying [baruch sheamar or yishtabach] and not interrupt while the congregation says shema?", 14, 1
@@ -1053,7 +1053,7 @@ KSA014001261203051, "As [person] finishes saying [a paragraph of pesukei dezimra
 KSA014001261203052, "[person] is in the middle of [a passage of pesukei dezimra] and the tzibur is about to answer [a response that is a mitzvah to say during pesukei dezimra]. Will [person] wait to start saying the next pasuk of [a passage of pesukei dezimra] until after answering [a response that is a mitzvah to say during pesukei dezimra]?", 14, 1
 KSA014001261203053, "[person] is saying [a passage of pesukei dezimra] when the chazzan makes [a beracha in shemoneh esreh] in shemoneh esreh. Will [person] answer "baruch hu uvaruch shemo" with the tzibur?", 14, 1
 KSA014001261203054, "[person] is saying [a paragraph of pesukei dezimra] when the chazzan starts the melody for barchu. Will [person] say the passage "yitbarach veyishtabach" with the congregation during the chazzan's melody for barchu?", 14, 1
-KSA014001261203055, "[person] [urinates or defecates] [a point in shacharit between baruch sheamar and the shemoneh esreh]. When will [person] say asher yatzar?", 14, 1
+KSA014001261206055, "[person] [urinates or defecates] at [a point in shacharit between baruch sheamar and the shemoneh esreh]. When will [person] say asher yatzar?", 14, 1
 KSA014002261203056, "What does [man] do with his tzitzit when he says baruch sheamar?", 14, 2
 KSA014002261203057, "When [man] says [a paragraph of pesukei dezimra], will he speak at a normal, comfortable speaking pace for himself, or will he push himself to go quickly to keep up with the congregation?", 14, 2
 KSA014002261203058, "[man] is saying [a pasuk in pesukei dezimra] in pesukei dezimrah. How much attention will he pay to each individual word?", 14, 2
@@ -1102,7 +1102,7 @@ KSA014006261203100, "Because they came late to shul, [person] skipped most of da
 KSA014006261203101, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped [baruch sheamar or yishtabach], can they say it after shacharit?", 14, 6
 KSA014006261203102, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped birchot hatorah, can they say it after shacharit?", 14, 6
 KSA014006261203103, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped asher yatzar, can they say it after shacharit?", 14, 6
-KSA014006261203104, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped elokai neshamah, can they say it after shacharit?", 14, 6
+KSA014006261203104, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped elokai neshamah, even though it's improper to do so, can they say it after shacharit?", 14, 6
 KSA014006261203105, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped the beracha al netilas yadayim, can they say it after shacharit?", 14, 6
 KSA014006261203106, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped the beracha [one of the fifteen birchos hashachar], can they say it after shacharit?", 14, 6
 KSA014006261203107, "Because they came late to shul, [person] skipped most of davening to ensure they could pray shemoneh esreh with the tsibur. If they skipped the beracha mekadesh es shimcha barabim, can they say it after shacharit?", 14, 6
@@ -1170,63 +1170,63 @@ KSA015004261206168, "[person] is in a [kind of room] within the [kind of place],
 KSA015005261206169, "[person] is at shul and [man] is saying kaddish. What will [person] do while [man] saying kaddish is speaking?", 15, 5
 KSA015005261206170, "[person] is at shul and someone is saying kaddish. What will [person] have in mind when they answer kaddish?", 15, 5
 KSA015005261206171, "[person] is at a minyan at [a place where a minyan occurs] and [man] is saying [a type of kaddish]. When [person] answers amen yehei shemei rabah, how well will they have in mind what they are saying?", 15, 5
-KSA015005261206172, "[person] has a decree against them that [a decree that a person could have against them in shamayim]. [person] answers amen yehei shemei rabah with all their energy and attention during [a type of kaddish]. Will it remain the case [a decree that a person could have against them in shamayim]?", 15, 5`;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+KSA015005261206172, "[person] has a decree against them that [a decree that a person could have against them in shamayim]. [person] answers amen yehei shemei rabah with all their energy and attention during [a type of kaddish]. Will it remain the case [a decree that a person could have against them in shamayim]?", 15, 5
+KSA015005261214173, "[man] is saying [a type of kaddish] at [a place where a man says kaddish]. When [person] answers [man]'s kaddish, how loudly or quietly will they answer?", 15, 5
+KSA015005261214174, "[man] is answering kaddish loudly. To what extent will he avoid answering too loudly?", 15, 5
+KSA015005261214175, "[man2] is saying [a kind of kaddish]. When [man] answers "amen yehei shemei rabah", does he say "yitbarach" afterward?", 15, 5
+KSA015005261214176, "[man2] is saying [a kind of kaddish]. When he gets to the end of the first paragraph, [man] and the rest of the tzibur say "amen yehei shemei rabah." Then [man2] repeats "amen yehei shemei rabah." What do [man] and the rest of the tzibur say in response before [man2] continues?", 15, 5
+KSA015006261214177, "[man2] is saying [a kind of kaddish]. Will he sit or stand?", 15, 6
+KSA015006261214178, "[man2] is saying [a kind of kaddish]. Will [man] and the rest of the tzibur sit or stand?", 15, 6
+KSA015006261214179, "When [person] answers kedusha, will they sit or stand?", 15, 6
+KSA015006261214180, "When [person] answers barchu, will they sit or stand?", 15, 6
+KSA015006261214181, "[person] was standing for [something that is followed by a kaddish]. When the shaliach tzibur starts to say the kaddish after [something that is followed by a kaddish], will [person] sit or stand for the kaddish?", 15, 6
+KSA015006261214182, "[person] was sitting for [part of davening that is followed by a kaddish]. When [man2] starts saying the kaddish after [part of davening that is followed by a kaddish], will [person] sit or stand for the kaddish?", 15, 6
+KSA015007261214183, "[man] and nine other men are at shul. [a number from one to nine] of the men are paying attention to [something that men like paying attention to during davening that isnt davening] and aren't listening to the davening. Will the shaliach tzibur say [a kind of kaddish] normally?", 15, 7
+KSA015007261214184, "A group of adult men gathered to daven. Nine of them finished davening the tefilah but [man] is still davening the shemoneh esreh. Can [man2] start [a davar shebikedusha]?", 15, 7
+KSA015007261214185, "A group of [number at least ten] adult men gathered to daven. Many of them are still davening the shemoneh esreh, but [number from two to eight] adult men have finished davening and are ready for the tzibur to continue. Can [man] start [a davar shebikedusha2]?", 15, 7
+KSA015007261214186, "[man] finds himself in a room with nine other adult men for a minyan. One of the ten men is asleep. Does the sleeping man count as part of a minyan for [man] to start [a davar shebikedusha]?", 15, 7
+KSA015007261214187, "[man] wants to say kedusha. At [shul], there are only nine awake adult men. [man2] is a sleeping adult man also present. Will someone wake up one of the sleeping adult men?", 15, 7
+KSA015008261214188, "[man] is leading shacharit at [shul]l. After he says yishtabach and chatzi kaddish, what will he say?", 15, 8
+KSA015008261214189, "[man] is leading shacharit at [shul]. How loudly will he say "barchu et H' hamevorach" before the beracha yotzer hameorot?", 15, 8
+KSA015008261214190, "[man] is the shaliach tzibur at [shul]. After [man] says "barchu et H' hamevorach", what does the tzibur answer?", 15, 8
+KSA015008261214191, "[man] is the shaliach tzibur at [shul]. After [man] says Barchu and the tzibur answers, what does [man] say next?", 15, 8
+KSA015008261214192, "[man] is the shaliach tzibur at [shacharit or maariv]. After [man] says Barchu, [man2] and the other members of the tzibur answer. After [man] repeats their answer, what does [man2] say?", 15, 8
+KSA015008261214193, "In response to "Barchu", [man] and the rest of the tzibur respond "Baruch H' Hamevorach leolam vaed." Does [man2], the shaliach tzibur, say amen in response?", 15, 8
+KSA015008261214194, "[man] the shaliach tzibur starts a long niggun when he gets to Barchu at [maariv or shacharit]. What does the tzibur do during the long niggun?", 15, 8
+KSA015008261214195, "At shacharit, [man] the shaliach tzibur sings a long niggun for Barchu. [man2] starts saying the passage "yitbarech" during the niggun. When [man] gets to the actual words of Barchu, does [man2] stop saying the passage "yitbarech"?", 15, 8
+KSA016001261214196, "[man] finished davening pesukei dezimrah and it's time for him to advance to Keriyat Shema and it's berachas. What berachas will [man] say for reading the Shema at shacharit?", 16, 1
+KSA016001261214197, "[man] is saying the Shema and its berachos at Shacharit. With respect to interrupting and answering amen, how is reading the Shema and its berachos divided up into sections?", 16, 1
+KSA016001261214198, "When [man] is saying the berachas before the Shema and finishes Yotzer Or and hasn't yet started Ahavah Rabbah, is he at a section break?", 16, 1
+KSA016001261214199, "[man] is getting close to saying "HaBocher Beamo Yisrael Beahavah" during reading the Shema and its berachas. When is the next section break that he will reach?", 16, 1
+KSA016001261214200, "[man] is saying the Shema. Between the word "visharecha" and the phrase "Vehaya Im Shamoa", is it a section break?", 16, 1
+KSA016001261214201, "[man] is saying the Shema. What is the status of the gap between "Al Haaretz" and "Vayomer"?", 16, 1
+KSA016002261214202, "[man] gets to [a section break in the Shema and its berachas]. Will he answer amen to [a beracha]?", 16, 2
+KSA016002261214203, "[man] gets to [a section break of the Shema and its berachas2]. Will he answer [a response to kaddish, kedusha, or barchu]?", 16, 2
+KSA016002261214204, "[man] gets to [a section break in the Shema nad its berachas]. Will he answer Baruch Hu Uvaruch Shemo to [a beracha that a person can respond to during the Shema]?", 16, 2
+KSA016002261214205, "[man] gets to [a section break of the Shema and its berachas]. If the tzibur starts saying the verse Shema Yisrael, will [man] say the verse with them?", 16, 2
+KSA016002261214206, "[person] gets to [a section break in the Shema and its berachos]. If the tzibur starts saying the verse Shema Yisrael, how will that affect what [person] does next?", 16, 2
+KSA016003261214207, "[man] is in the middle of [a paragraph of the Shema or its berachot]. [person] makes the beracha [a common beracha]. Will [man] answer amen?", 16, 3
+KSA016003261214208, "[person] is in the middle of [a line of Shema or its berachot] and hears [person2] make the beracha "Hakel Hakadosh." Will [person] answer amen?", 16, 3
+KSA016003261214209, "[person] is in the middle of saying [a paragraph of the Shema or its berachot]. [person] hears [person2] saying the beracha Shomeya Tefillah. Will [person] answer amen?", 16, 3
+KSA016003261214210, "[person] is in the middle of saying [a section of the Shema and its berachot]. [person] hears [man] saying kaddish. Will [person] answer "amen yehei shemei rabbah"?", 16, 3
+KSA016003261214211, "[person] is in the middle of saying t[a section of Shema and its berachot]. [person] hears [man] saying kaddish. Will [person] answer "amen" after "daamiran bealma"?", 16, 3
+KSA016003261214212, "[person] is in the middle of saying [a section of Shema and its berachot]. [person] hears [man] saying kaddish. Will [person] answer "amen" after [a line of kaddish that is answered by "amen"]?", 16, 3
+KSA016003261214213, "[person] is in the middle of [a section of the Shema or its berachot at shacharit] when [man] starts saying the kedusha section of the shemoneh esreh. What will [person] do during kedusha?", 16, 3
+KSA016003261214214, "[person] is in the middle of saying [a section of keriyat shema] and hears [man] say Barchu because [a reason that a man would say barchu]. How will [person] respond?", 16, 3
+KSA016003261214215, "[person] is in the middle of saying [a section of the Shema or its berachot] and hears [man] making [a beracha on the Torah reading]. Will [person] answer amen?", 16, 3
+KSA016003261214216, "[person] is in the middle of saying [something that a person says udring Keriyat Shema]. [man] is the shaliach tzibur and starts saying the beracha Modim during the repetition of the tefillah. What will [person] do?", 16, 3
+KSA016003261214217, "[person] is in the middle of saying [a section of Keriyat Shema]. It's stormy out and [person] hears thunder. What will they do?", 16, 3
+KSA016004261214218, "[person] is in the middle of saying [a beracha of keriyat shema] and hears [man] getting ready to say [something the shaliach tzibur could say, which would cause a person to interrupt Keriyat Shema to respond]. At what point in [a beracha of keriyat shema] will [person] try to interrupt to answer [man] saying [something the shaliach tzibur could say, which would cause a person to interrupt Keriyat Shema to respond]?", 16, 4
+KSA016004261214219, "[person] is saying [a pasuk of the Shema]. [person] hears that [man] will soon say [something taht a man can say that causes nearby people saying shema to interrupt the shema and reply]. At what point in the Shema will [person] try to interrupt to answer [man] saying [something taht a man can say that causes nearby people saying shema to interrupt the shema and reply]?", 16, 4
+KSA016004261214220, "[person] is in the middle of the pasuk "[three consecutive words from a pasuk of shema]" of the Shema when [man] says [something that person (A) could say that would cause person (B) saying the shema to pause and reply to what person (A) said] and [person] has to answer "[what person (B) would say in reply to what person (A) said]". When [person] goes back to saying the shema, what will they say?", 16, 4
+KSA016005261214221, "[person] is in the middle of saying the pasuk Shema Yisrael when [man] starts saying [something that person (A) could say that would cause person (B), who is saying Shema, to interrupt to reply to what person (A) said]. What will [person] say?", 16, 5
+KSA016005261214222, "[person] is in the middle of saying the pasuk Baruch Shem Kevod after the pasuk Shema Yisrael. [man] finishes saying [something that a man (A) can say, and which causes another person (B) to pause saying Shema in response to reply to what man (A) said]. What will [person] say?", 16, 5
+KSA016005261214223, "[man] is in the middle of saying the pasuk Shema Yisrael when [an absolute monarch] approaches [man] and greets him. [an absolute monarch] is expecting a reply. What will [man] say?", 16, 5
+KSA016005261214224, "[man] finishes saying "ani H' Elokeichim" at the end of the Shema and has not yet said "Emet Veyatziv". Meanwhile [man2] says [(A) something that the shaliach tzibur says to which the tsibur has a response] and the tzibur starts saying "[what the tzibur says in response to (A)]". What will [man] say?", 16, 5
+KSA016005261214225, "[man] is saying the beracha right after the shema and just said "Ani H' Elokeichem Emet". the tzibur starts saying [something that a person saying Shema will interrupt saying Shema to say with the tzibur]. Will [man] respond with the tzibur between the words "emet" and "veyatziv"?", 16, 5
+KSA016005261214226, "[man] is saying the beracha right after the shema and just said "[(A) - a word in the beracha right after Shema] [(B) - the word right after (A)]". The tzibur starts saying "[the words of a response that a person needs to interrupt the Shema to say with the tzibur]". Will [man] respond with the tzibur between the words "[(B) - the word right after (A)]" and "[(C) - the word right after (B)]"?", 16, 5
+KSA016005261214227, "[man] finished saying [(A) - a section of Shema and its berachas] and hasn't started [(B) - the section that comes after (A)]. [person] greets [man]. Can [man] reply to [person]'s greeting?", 16, 5
+KSA016005261214228, "[man] finished saying [(A) - a section of the Shema and its berachas] and hasn't started [(B) - the section that comes after (A)]. [an important figure] walks into the room. Can [man] greet [an important figure]?", 16, 5`;
 
 
 
