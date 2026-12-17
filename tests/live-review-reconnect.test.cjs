@@ -95,6 +95,44 @@ function host(editor = 'host') {
     return page;
 }
 
+test('host may continue after shared questions run out without changing guest progress', () => {
+    const page = browser();
+    const guest = browser(new Map(), `https://example.test/questions/#live=${room}`);
+    guest.run("profiles.Guest['2'] = { status: 'confident' }; openLiveInvite(); joinLiveInvite(); liveSession.queue.delete('2')");
+    page.run(`startLiveSession(true, '${room}', 'turns')`);
+    const socket = page.sockets[0];
+    const peer = guest.sockets[0];
+    socket.open();
+    peer.open();
+    socket.receive({ type: 'connected' });
+    peer.receive({ type: 'connected' });
+    socket.receive({ type: 'queue', ids: ['1'] });
+    page.run("shareLiveScenario(['Alice'])");
+    peer.receive(socket.sent.find(message => message.type === 'question'));
+    guest.run("rateLiveQuestion('confident')");
+    socket.receive(peer.sent.find(message => message.type === 'rated'));
+    page.run("rateLiveQuestion('confident')");
+    assert.equal(page.node('liveContinueHostOnly').hidden, false);
+    assert.equal(Boolean(page.session.finished), false);
+    page.run('continueHostOnly()');
+    assert.equal(page.node('liveContinueHostOnly').hidden, true);
+    page.run("shareLiveScenario(['Home'])");
+    const next = socket.sent.filter(message => message.type === 'question').at(-1);
+    assert.equal(next.id, '2');
+    peer.receive(next);
+    assert.equal(guest.session.passive, true);
+    assert.equal(guest.node('rating-wrapper').hidden, true);
+    assert.equal(guest.node('liveRatingWait').hidden, true);
+    assert.equal(guest.run("profiles.Guest['2'].status"), 'confident');
+    assert.equal(page.session.partnerRated, true);
+    page.run("rateLiveQuestion('review')");
+    assert.equal(page.session.finished, true);
+    peer.receive(socket.sent.find(message => message.type === 'done'));
+    assert.equal(guest.session.finished, true);
+    assert.equal(guest.node('liveStatus').textContent, 'No more host questions due.');
+    assert.equal(peer.sent.filter(message => message.type === 'rated').length, 1);
+});
+
 test('host can draft after rating and a partner rating preserves unfinished inputs', () => {
     const page = host();
     const socket = page.sockets[0];

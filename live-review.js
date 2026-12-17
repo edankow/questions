@@ -203,6 +203,8 @@ function restoreLiveView(session, saved) {
     liveElement('cancelLiveEdit').hidden = !session.editing;
     setLiveRatingEnabled(Boolean(session.shown && !session.rated));
     showLiveRatingWait(session);
+    if (session.passive && session.shown && !session.finished) showPassiveLiveQuestion(session);
+    liveElement('liveContinueHostOnly').hidden = !session.offerHostOnly;
     updateLiveEditButton(session);
     liveElement('livePartnerName').textContent = session.partnerName || '';
     liveElement('livePartner').hidden = !session.partnerName;
@@ -344,6 +346,7 @@ function endLiveReview(notify = true) {
     session?.channel.close();
     liveElement('liveDialog').close();
     liveElement('liveBanner').hidden = true;
+    liveElement('liveContinueHostOnly').hidden = true;
     liveElement('livePartner').hidden = true;
     liveElement('livePartnerName').textContent = '';
     setLiveMenuState(null);
@@ -436,7 +439,7 @@ function getLiveChapterSummary() {
     const session = liveSession;
     if (!session) return null;
     if (!session.host) return session.chapterSummary ?? { filter: null, count: null };
-    const shared = getLiveSharedQuestions();
+    const shared = getLiveQuestionPool();
     const count = shared?.filter(question =>
         currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter)))).length;
     return { filter: currentFilter, count: count ?? null };
@@ -490,7 +493,7 @@ function receiveLiveMessage(session, message) {
         const revision = message.revision ?? 0;
         if (!Number.isSafeInteger(revision) || revision < 0) return;
         const revised = session.shown && message.id === activeQuestion?.id && revision > session.revision;
-        const fresh = session.queue.has(message.id) && (!session.shown || session.rated);
+        const fresh = (!session.shown || session.rated) && (!session.shown || message.id !== activeQuestion?.id);
         if (!question || (!fresh && !revised)) return;
         if (!validLiveValues(question, message.values)) return;
         if (revised && session.draftQuestion && !liveElement('setupPhase').classList.contains('hidden')) {
@@ -500,6 +503,7 @@ function receiveLiveMessage(session, message) {
             session.draftInputs = null;
             session.draftValues = null;
         }
+        if (fresh) session.passive = !session.queue.has(question.id);
         session.queue.delete(question.id);
         activeQuestion = question;
         session.revision = revision;
@@ -525,7 +529,7 @@ function receiveLiveMessage(session, message) {
         }
     } else if (message?.type === 'done' && !session.host && (!session.shown || session.rated)) {
         session.finished = true;
-        waitForLiveQuestion('No more shared questions due.');
+        waitForLiveQuestion(session.passive ? 'No more host questions due.' : 'No more shared questions due.');
     }
 }
 
@@ -557,7 +561,7 @@ function showLiveDraft(session) {
 }
 
 function prepareLiveDraft(session) {
-    if (session.editing || session.draftQuestion ||
+    if (session.hostOnly || session.editing || session.draftQuestion ||
         (session.guestTurn ? !session.partnerRated || !session.earlyDrafts : !session.rated)) return;
     const shared = getLiveSharedQuestions().filter(question =>
         currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter))));
@@ -576,7 +580,7 @@ function prepareLiveDraft(session) {
 
 function nextLiveQuestion() {
     const session = liveSession;
-    const allShared = getLiveSharedQuestions();
+    const allShared = getLiveQuestionPool();
     const shared = allShared.filter(question => currentFilter === 'all' || currentFilter.includes(String(Number(question.chapter))));
     const draft = session.draftQuestion;
     const draftValues = session.draftValues;
@@ -585,15 +589,24 @@ function nextLiveQuestion() {
     session.draftValues = null;
     session.pendingQuestion = null;
     session.shown = false;
+    session.offerHostOnly = false;
+    liveElement('liveContinueHostOnly').hidden = true;
     if (!draft && !shared.length) {
         initChapterFilters();
         sendLiveChapterSummary();
         if (allShared.length) {
-            waitForLiveQuestion('No shared questions are due in these chapters. Choose another chapter to continue.');
+            waitForLiveQuestion(session.hostOnly ? 'No host questions are due in these chapters. Choose another chapter to continue.' : 'No shared questions are due in these chapters. Choose another chapter to continue.');
+            return;
+        }
+        if (!session.hostOnly && session.queue.size) {
+            session.offerHostOnly = true;
+            liveElement('liveContinueHostOnly').hidden = false;
+            waitForLiveQuestion('No more shared questions due. You can continue with your remaining questions while your partner follows along.');
+            saveLiveSession();
             return;
         }
         session.finished = true;
-        waitForLiveQuestion('No more shared questions due.');
+        waitForLiveQuestion(session.hostOnly ? 'No more host questions due.' : 'No more shared questions due.');
         sendLive({ type: 'done' });
         return;
     }
@@ -608,7 +621,7 @@ function nextLiveQuestion() {
     sendLiveChapterSummary();
     if (draftValues) {
         shareLiveScenario(draftValues);
-    } else if (session.inputTurns && session.guestTurn && scenarioInputCount(activeQuestion)) {
+    } else if (!session.hostOnly && session.inputTurns && session.guestTurn && scenarioInputCount(activeQuestion)) {
         session.waitingForDraft = true;
         waitForLiveQuestion(`${session.partnerName || 'Your partner'} is filling in the inputs.`);
         if (!draft) sendLive({ type: 'draft', id: activeQuestion.id });
@@ -633,6 +646,19 @@ function getLiveSharedQuestions() {
     const session = liveSession;
     if (!session?.partnerQueue) return null;
     return questions.filter(question => session.queue.has(question.id) && session.partnerQueue.has(question.id));
+}
+
+function getLiveQuestionPool() {
+    const session = liveSession;
+    return session.hostOnly ? questions.filter(question => session.queue.has(question.id)) : getLiveSharedQuestions();
+}
+
+function continueHostOnly() {
+    const session = liveSession;
+    if (!session?.host || !session.offerHostOnly || session.finished) return;
+    session.hostOnly = true;
+    nextLiveQuestion();
+    saveLiveSession();
 }
 
 function updateLiveChapters() {
@@ -739,10 +765,18 @@ function cancelLiveScenarioEdit() {
 function showLiveRating(session) {
     session.shown = true;
     session.rated = false;
-    session.partnerRated = false;
+    session.partnerRated = Boolean(session.host && session.hostOnly);
     setLiveRatingEnabled(true);
     updateLiveEditButton(session);
     setLiveStatus(liveRatingReminder);
+    if (session.passive) showPassiveLiveQuestion(session);
+}
+
+function showPassiveLiveQuestion(session) {
+    session.rated = true;
+    setLiveRatingEnabled(false);
+    liveElement('liveRatingWait').hidden = true;
+    setLiveStatus('This question is not due for you. Follow along; your progress will not change.');
 }
 
 function showLiveRatingWait(session) {
@@ -753,7 +787,7 @@ function showLiveRatingWait(session) {
 
 function retryGuestRating(session, attempts = 3) {
     clearTimeout(session.ratingRetryTimer);
-    if (session.host || !session.shown || !session.rated || session.finished ||
+    if (session.host || session.passive || !session.shown || !session.rated || session.finished ||
         !attempts || session.channel.readyState !== WebSocket.OPEN) return;
     const id = activeQuestion.id;
     const revision = session.revision;
