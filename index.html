@@ -573,19 +573,21 @@ function switchProfile(name) {
     const now = Date.now();
     const profileData = profiles[currentProfile] || {};
     
-    const availablePool = questions.filter(q => {
-
-	// filter: check if the chapter is selected
-    if (currentFilter !== "all" && !currentFilter.includes(String(Number(q.chapter)))) {
-        	return false; 
-    	}
-
-        return isQuestionAvailable(profileData[q.id], now);
-    });
+    const selectedPool = questions.filter(q =>
+        currentFilter === 'all' || currentFilter.includes(String(Number(q.chapter)))
+    );
+    const availablePool = selectedPool.filter(q => isQuestionAvailable(profileData[q.id], now));
 
     if (availablePool.length === 0) {
         if (currentFilter !== 'all') {
-            alert("You've finished all available questions in the selected chapters! Returning to all chapters.");
+            const hasPendingReview = selectedPool.some(q => profileData[q.id]?.status === 'review');
+            if (reviewMasteredMode) {
+                alert("There are no mastered questions in the selected chapters. Returning to all chapters.");
+            } else if (hasPendingReview) {
+                alert("You've finished all currently available questions in the selected chapters! Some questions will be available for review later. Returning to all chapters.");
+            } else {
+                alert("You've mastered all questions in the selected chapters! Returning to all chapters.");
+            }
             updateFilterMode('all', true);
             return;
         }
